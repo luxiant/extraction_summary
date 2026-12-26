@@ -1,0 +1,19 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "extraction_summary"
+version = "0.1.0"
+description = "Deterministic non-ML multilingual extractive summarization pipeline"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Operating System :: POSIX :: Linux",
+]
+
+[tool.maturin]
+manifest-path = "crates/sum-py/Cargo.toml"
+module-name = "extraction_summary"
+features = ["extension-module"]

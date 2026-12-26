@@ -2,6 +2,10 @@
 GEMINI.md
 docs/build_reports/
 target/
+__pycache__/
+.venv/
+dist/
+*.egg-info/
 ENTRY_CARD_*.json
 IMPLEMENTATION_PLAN_*.md
 .env

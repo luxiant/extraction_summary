@@ -1,0 +1,25 @@
+[package]
+name = "sum-py"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+name = "extraction_summary"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+extension-module = ["pyo3/extension-module"]
+
+[lints]
+workspace = true
+
+[dependencies]
+pyo3 = { workspace = true }
+rayon = { workspace = true }
+serde_json = { workspace = true }
+sum-core = { path = "../sum-core" }
+sum-lang = { path = "../sum-lang" }
+sum-oracle = { path = "../sum-oracle" }

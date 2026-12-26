@@ -1,0 +1,76 @@
+# Minimal closed-class lexical configuration sample for deterministic verification.
+lang = "eng"
+
+stopwords = [
+    "a",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "by",
+    "for",
+    "from",
+    "has",
+    "have",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "of",
+    "on",
+    "or",
+    "that",
+    "the",
+    "their",
+    "this",
+    "to",
+    "was",
+    "were",
+    "with",
+]
+
+sentence_initial_demonstratives = [
+    "these",
+    "this",
+    "those",
+]
+
+anaphoric_starts = [
+    "such",
+    "these",
+    "this",
+    "those",
+]
+
+discourse_connectives = [
+    "conversely",
+    "instead",
+    "otherwise",
+]
+
+trimmable_connectives = [
+    "additionally",
+    "consequently",
+    "furthermore",
+    "however",
+    "meanwhile",
+    "moreover",
+    "therefore",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "he",
+    "her",
+    "his",
+    "it",
+    "its",
+    "she",
+    "their",
+    "them",
+    "they",
+]

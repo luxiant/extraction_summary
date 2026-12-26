@@ -1,0 +1,141 @@
+[
+  {
+    "id": "wave1_eng_multiparagraph",
+    "lang": "eng",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "eng",
+    "expected_routed_type": "Type1Inflected",
+    "dropped_tail_sentinel": "zxqvphase1engdropped",
+    "expect_quantities": true,
+    "expect_dates": true,
+    "expect_entities": true,
+    "title": "European Central Bank Grid Modernization and Industrial Outlook 2026",
+    "body": "Central bank policymakers at the European Central Bank in Frankfurt announced a comprehensive monetary review on 2026-04-15 aimed at stabilizing manufacturing output and grid modernization across member economies. Benchmark industrial production rose by 3.5% during 2026-Q1 as grid modernization investments lowered wholesale electricity costs for heavy engineering plants. Finance ministers confirmed that cross-border infrastructure bonds worth 48 billion euros received parliamentary backing in Berlin, Paris, and Madrid.\n\nExport order books in precision machinery and railway equipment expanded steadily after port congestion eased along Mediterranean shipping corridors. Regional treasury officials at ECB headquarters emphasized that disciplined debt management remains essential while $12B in public capital shifts toward grid storage and semiconductor packaging facilities. Labor market surveys indicated that technical apprenticeship enrollment increased by 12% across northern industrial clusters during the current academic cycle. Independent fiscal auditors noted that municipal energy efficiency retrofits reduced peak winter natural gas demand without disrupting commercial freight timetables.\n\nSupply chain coordinators reported improved inventory turnover among automotive component suppliers following standardized customs clearance upgrades. Commercial lending rates for mid-sized industrial exporters stabilized near historical averages according to quarterly banking supervision disclosures. Sovereign bond auctions attracted broad institutional participation with bid-to-cover ratios exceeding prior seasonal benchmarks across ten-year maturities. Freight rail operators scheduled twenty additional daily intermodal services linking Baltic container terminals with inland assembly hubs in central Europe.\n\nGrid transmission planners finalized interconnection agreements designed to balance offshore wind generation with alpine hydroelectric reserve capacity. Public procurement agencies introduced lifecycle durability criteria for steel, cement, and high-voltage transformer contracts starting on 2026-07-01. Port authorities in Rotterdam and Hamburg deployed automated rail crane scheduling systems that trimmed container dwell times by 18%. Energy market regulators published binding reserve margin standards to safeguard uninterrupted power delivery during summer peak demand periods. University research consortia partnered with regional foundries to test low-emission metallurgical furnaces at commercial throughput scales. Analysts projected balanced industrial expansion continuing through late 2026 under current credit conditions. Corporate capital expenditure surveys pointed to sustained demand for automated inspection sensors across aerospace assembly lines. Inland waterway shipping volumes along the Rhine recovered completely after dredging projects restored standard draft clearances. Insurance underwriters observed fewer weather-related logistics delays following levee reinforcement around river terminals. National grid operators coordinated maintenance windows to prevent cross-border voltage fluctuations. Regional development banks allocated working-capital credit lines for optical instrument subcontractors. Customs digitization cut filing hours for machinery shipments across border checkpoints. Long-term power purchase contracts locked in predictable baseload tariffs for chemical producers. Archival footer note zxqvphase1engdropped sits beyond the summary budget ceiling at the end of this report."
+  },
+  {
+    "id": "wave1_jpn_normal",
+    "lang": "jpn",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "jpn",
+    "expected_routed_type": "Type2CjkLattice",
+    "expect_dates": true,
+    "expect_entities": true,
+    "title": "2026年国内製造業および送電網の広域連系に関する総合経済報告",
+    "body": "経済産業省は2026年度の国内産業基盤強化策として送電網の広域連系と半導体素材工場の省電力化を柱とする総合計画を正式に発表した。全国の主要工業地帯では老朽化した変電設備の更新工事が計画通りに進み、送電網の広域連系によって電力需給ひっ迫リスクが大幅に軽減されている。\n\n地方自治体の港湾局は鉄道貨物との接続効率を高める自動荷役システムを導入し、輸出向け精密機械のコンテナ滞留時間を平均で18%短縮した。工作機械メーカー各社は国内拠点での研究開発投資を拡大し、高効率モーターや光学検査装置の受注残高が前年同期を上回る水準で推移している。中小部品供給企業に対しては設備更新に伴う特別償却制度が適用され、生産ラインの品質管理工程における計測自動化が着実に普及し始めた。\n\n電力広域的運営推進機関の最新報告によれば、地域間連系線の増強によって再生可能エネルギーの出力制御率が低下し、基幹産業向けの長期電力供給契約が安定化した。また高専および理工系大学と連携した技術者育成プログラムの受講者数が増加し、地域の製造現場における保守運用人材の確保に一定の成果が見られる。財務当局は公共インフラ債の発行計画を厳格な財政規律の下で運用し、防災対策を施した物流幹線道路と港湾岸壁の耐震補強を優先的に進めている。鉄道貨物事業者は太平洋側と日本海側の工業団地を結ぶ定時輸送ダイヤを増便し、サプライチェーン全体の物流コスト平準化を実現した。民間調査機関の四半期調査では2026年後半に向けてサプライチェーン強靭化と省エネ投資を両立する動きが全国的に広がっている。"
+  },
+  {
+    "id": "wave1_cmn_normal",
+    "lang": "cmn",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "cmn",
+    "expected_routed_type": "Type2CjkLattice",
+    "expect_dates": true,
+    "title": "2026年跨区域电网互联与制造业供应链协同发展年度报告",
+    "body": "国家工业与能源主管部门于2026年发布了新一轮跨区域电网互联与高端装备制造业能效提升实施方案。沿海与内陆主要工业园区的特高压变电站改造工程按期竣工，跨区域电网互联显著提升了清洁电力在重工业负荷中心的消纳比例。\n\n多地港口集团联合铁路货运部门启用了多式联运数字化调度平台，使精密机床与电子元器件集装箱的周转时间缩短了15%。机械制造与轨道交通装备骨干企业持续增加基础工艺研发投入，精密轴承与工业传感器订单量在2026-Q1保持稳健增长。针对中小型配套制造企业的技改专项信贷政策逐步落地，推动了铸造与热处理车间在能耗监测和质量追溯环节的标准化升级。\n\n电力调度中心公布的季度运行数据显示，储能电站与水电调峰能力的协同配置有效平抑了季节性用电高峰波动。高等工科院校与地方产业集群共建的实训基地扩大了招生规模，为自动化产线维护与精密检测岗位输送了大批专业技术人才。财政与审计部门严格执行基础设施专项资金绩效评估机制，优先保障防洪排涝设施、内河航道疏浚及多式联运货运枢纽改造项目按计划推进。内河航运与干线铁路的衔接能力进一步增强，大宗工业原材料运输成本较上一年度明显回落。多家独立经济研究机构的调研结果表明，制造业固定资产投资结构持续优化，围绕绿色冶金与高可靠性工业零部件的长期产能布局正在稳步展开。"
+  },
+  {
+    "id": "wave1_ara_normal",
+    "lang": "ara",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "ara",
+    "expected_routed_type": "Type3ArabicClitic",
+    "expect_dates": true,
+    "title": "تقرير تحديث شبكات النقل الكهربائي والممرات اللوجستية الصناعية لعام 2026",
+    "body": "أعلنت وزارة الصناعة والطاقة في مطلع عام 2026 خطة تنفيذية شاملة لتحديث شبكات النقل الكهربائي وربط المناطق الصناعية بالموانئ البحرية والسكك الحديدية. هل تسهم شبكات النقل الكهربائي الحديثة في خفض تكاليف الشحن والإنتاج للمصانع الوطنية؟ أكدت البيانات الفصلية الصادرة عن هيئة تنظيم الكهرباء أن محطات التحويل الجديدة رفعت كفاءة الإمدادات المستقرة للمجمعات المعدنية والهندسية بنسبة 14%.\n\nوبدأت إدارات الموانئ الإقليمية تشغيل أنظمة مناولة آلية متكاملة مع قطارات البضائع مما قلص زمن انتظار الحاويات في ساحات التفريغ الجمركي. كما سجلت مصانع المعدات الكهربائية والمضخات الصناعية نمواً متواصلاً في طلبات التصدير نتيجة تحسن انتظام خطوط الملاحة الإقليمية. وخصصت المصارف التنموية تسهيلات ائتمانية طويلة الأجل لورش التصنيع الدقيق من أجل استبدال الأفران القديمة بوحدات حرارية منخفضة الاستهلاك.\n\nوأشارت تقارير المراقبة المالية إلى التزام الجهات المنفذة بسقوف الميزانيات المعتمدة لمشاريع تقوية الأرصفة البحرية وتوسعة مسارات الشحن البري. وفي قطاع التدريب المهني ارتفع عدد الملتحقين بمعاهد الصيانة الصناعية والتشغيل الآلي لتلبية احتياجات خطوط الإنتاج الحديثة في المدن الصناعية الجديدة. كيف ستتعامل شبكات التوزيع مع ذروة الطلب الصيفي المقبل؟ أوضح مركز التحكم الوطني أن ربط محطات التخزين الاحتياطي بشبكات الجهد العالي وفر هامش أمان إضافياً يمنع انقطاع التيار عن المنشآت الحيوية. وأفادت غرف التجارة والصناعة بأن رقمنة إجراءات التخليص الجمركي خفضت ساعات المعالجة الإدارية لشحنات قطع الغيار والمواد الخام عبر الحدود. وتوقعت مراكز الدراسات الاقتصادية استمرار التوسع المتوازن في الصادرات التحويلية خلال النصف الثاني من عام 2026 بفضل استقرار إمدادات الطاقة وتكامل البنية التحتية للنقليات."
+  },
+  {
+    "id": "wave1_hin_normal",
+    "lang": "hin",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "hin",
+    "expected_routed_type": "Type4DevanagariAbugida",
+    "expect_quantities": true,
+    "expect_dates": true,
+    "title": "2026 औद्योगिक गलियारा और विद्युत ग्रिड आधुनिकीकरण वार्षिक समीक्षा",
+    "body": "केंद्रीय उद्योग और ऊर्जा मंत्रालय ने वर्ष 2026 में क्षेत्रीय विनिर्माण केंद्रों और उच्च क्षमता वाले विद्युत ग्रिड आधुनिकीकरण के लिए ₹250 करोड़ की विस्तृत कार्ययोजना लागू की है। पहली तिमाही के आधिकारिक आंकड़ों के अनुसार विद्युत ग्रिड आधुनिकीकरण और नए सबस्टेशन चालू होने से भारी अभियांत्रिकी कारखानों को मिलने वाली बिजली आपूर्ति अधिक स्थिर हुई है॥\n\nबंदरगाह प्राधिकरणों ने मालगाड़ी नेटवर्क के साथ समन्वित कंटेनर प्रबंधन प्रणाली शुरू की है जिससे निर्यात खेपों के ठहराव समय में 18% की कमी दर्ज की गई। सटीक मशीनरी और विद्युत उपकरण बनाने वाली इकाइयों के निर्यात आदेशों में निरंतर वृद्धि देखी गई है तथा घरेलू आपूर्ति श्रृंखला में कच्चे माल की आवाजाही सुगम हुई है। मध्यम और लघु औद्योगिक इकाइयों ने ऊर्जा दक्ष भट्टियों और स्वचालित गुणवत्ता परीक्षण उपकरणों की स्थापना के लिए 50 लाख रुपये तक की रियायती पूंजीगत ऋण योजनाओं का व्यापक उपयोग किया है।\n\nराष्ट्रीय ग्रिड परिचालन केंद्र ने स्पष्ट किया कि जलविद्युत और सौर भंडारण इकाइयों के एकीकृत संचालन से ग्रीष्मकालीन अधिकतम मांग के दौरान भी निर्बाध आपूर्ति सुनिश्चित रहेगी॥ तकनीकी प्रशिक्षण संस्थानों और अभियांत्रिकी महाविद्यालयों में औद्योगिक रखरखाव पाठ्यक्रमों के नामांकन में 12% की बढ़ोतरी दर्ज की गई है। वित्त और लेखा परीक्षा विभाग ने बुनियादी ढांचा परियोजनाओं की समयबद्ध समीक्षा करते हुए मालवाहक रेल गलियारों और नदी बंदरगाहों के विस्तार कार्यों को प्राथमिकता दी है। सीमा शुल्क प्रक्रियाओं के पूर्ण डिजिटलीकरण से मशीनरी पुर्जों और औद्योगिक रसायनों की निकासी में लगने वाला प्रशासनिक समय उल्लेखनीय रूप से घटा है। स्वतंत्र आर्थिक अनुसंधान संस्थानों के त्रैमासिक सर्वेक्षण बताते हैं कि स्थिर ऊर्जा लागत और बेहतर परिवहन संपर्क के कारण वर्ष 2026 की दूसरी छमाही में औद्योगिक उत्पादन संतुलित गति से आगे बढ़ेगा॥"
+  },
+  {
+    "id": "wave2_deu_capitalization_guard",
+    "lang": "deu",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "deu",
+    "expected_routed_type": "Type1Inflected",
+    "expect_quantities": true,
+    "expect_dates": true,
+    "expect_entities": true,
+    "forbidden_single_german_nouns": [
+      "Produktion",
+      "Industrie",
+      "Kraftwerke",
+      "Maschinen",
+      "Lieferketten"
+    ],
+    "title": "Europäische Zentralbank und Energieinfrastruktur Bericht 2026",
+    "body": "Im ersten Quartal 2026 veröffentlichte die Europäische Zentralbank gemeinsam mit der EZB Aufsicht eine umfassende Analyse zur Stabilität der Industrie und der Produktion in Mitteleuropa. Moderne Kraftwerke senkten die Großhandelspreise für Strom um 4.5% nach dem Ausbau grenzüberschreitender Hochspannungsleitungen. Öffentliche Netzagenturen bestätigten, dass regionale Umspannwerke den Transport von Windstrom aus Küstenregionen zu südlichen Industriestandorten deutlich beschleunigten.\n\nAuch die Deutsche Bundesbank bestätigte in ihrem Monatsbericht für 2026-Q1 solide Investitionen von 32B EUR in effiziente Maschinen und automatisierte Prüfverfahren. Regionale Lieferketten im Schienenverkehr profitierten von digitalisierten Zollprozessen und erweiterten Umschlagkapazitäten an wichtigen Binnenhäfen. Mittelständische Zulieferer modernisierten thermische Öfen und reduzierten den Erdgasverbrauch während der Wintermonate deutlich. Fachverbände berichteten über stabile Auftragseingänge im Bereich optischer Sensoren sowie präziser Werkzeugsysteme für den Schienenfahrzeugbau.\n\nBerufsschulen und technische Hochschulen verzeichneten steigende Ausbildungszahlen in der Elektrotechnik sowie in der industriellen Instandhaltung. Öffentliche Vergabestellen führten verbindliche Haltbarkeitskriterien für Transformatoren, Stahlträger und Bahnschwellen ab Juli 2026 ein. Unabhängige Wirtschaftsforschungsinstitute prognostizierten ein ausgeglichenes BIP Wachstum für das zweite Halbjahr 2026 bei stabilen Finanzierungsbedingungen. Netzbetreiber koordinierten geplante Wartungsfenster, um Spannungsschwankungen zwischen Küstenwindparks und Pumpspeicherwerken in den Alpen zu vermeiden. Hafenbehörden verkürzten die Abfertigungszeiten für Exportcontainer durch synchronisierte Güterzugfahrpläne erheblich. Langfristige Stromlieferverträge sicherten planbare Energiekosten für chemische Betriebe und metallurgische Gießereien bis zum Ende des Jahrzehnts. Regionale Förderbanken stellten zusätzliche Kreditlinien für mittelständische Elektronikbetriebe und Laborgerätehersteller in allen Bundesländern bereit. Wasserstraßenämter schlossen Baggerarbeiten an zentralen Flussabschnitten ab und stellten verlässliche Abladetiefen für Massengutschiffe sicher."
+  },
+  {
+    "id": "type0_fallback_swa_normal",
+    "lang": "swa",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "fallback-zero-res",
+    "expected_routed_type": "Type0Fallback",
+    "expect_dates": true,
+    "title": "Ripoti ya Miundombinu ya Nishati na Viwanda Mwaka 2026",
+    "body": "Wizara ya viwanda na nishati imezindua mpango mpana wa mwaka 2026 unaolenga kuimarisha njia za kusafirisha umeme na kuunganisha maeneo ya uzalishaji na bandari kuu za kikanda. Takwimu za robo ya kwanza zinaonyesha kuwa njia za kusafirisha umeme na vituo vipya vya kupozea umeme vimepunguza hitilafu za mara kwa mara katika viwanda vya chuma na mitambo mizito.\n\nMamlaka za bandari zimeanza kutumia mifumo ya kisasa ya kupakia makontena moja kwa moja kwenye treni za mizigo na hivyo kupunguza muda wa kusubiri kwa 15%. Viwanda vinavyotengeneza vipuri vya mashine na vifaa vya ujenzi vimeripoti ongezeko thabiti la mauzo ya nje baada ya kuimarika kwa usafiri wa reli ya kati. Benki za maendeleo zimetenga mikopo yenye masharti nafuu kwa karakana ndogo na za kati ili kufunga mitambo inayotumia nishati kidogo na kupima ubora kwa usahihi.\n\nWakaguzi wa fedha za umma wamethibitisha kuwa miradi ya ukarabati wa magati na barabara za mizigo inatekelezwa kwa kuzingatia viwango vya bajeti vilivyoidhinishwa na bunge. Vyuo vya ufundi stadi vimeongeza idadi ya wanafunzi wanaosomea matengenezo ya mifumo ya umeme na mitambo ya viwandani katika mikoa yote ya uzalishaji. Kituo cha taifa cha udhibiti wa gridi kimeeleza kuwa mabwawa ya kuzalisha umeme wa maji na vituo vya hifadhi vimeunganishwa ili kuzuia upungufu wakati wa kiangazi. Mifumo ya forodha ya kielektroniki imerahisisha ukaguzi wa mizigo inayovuka mipaka na kupunguza gharama za uendeshaji kwa wafanyabiashara wa vifaa vya kilimo na viwanda. Taasisi huru za utafiti wa uchumi zinakadiria kuwa uzalishaji wa bidhaa za viwandani utaendelea kukua kwa uwiano mzuri katika kipindi chote cha pili cha mwaka 2026."
+  },
+  {
+    "id": "c2f_far_monolithic_eng",
+    "lang": "eng",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "eng",
+    "expected_routed_type": "Type1Inflected",
+    "verify_monolithic_c2f_far": true,
+    "cluster_keywords": [
+      "lithography",
+      "intermodal",
+      "hydroelectric"
+    ],
+    "title": "2026 Semiconductor Lithography Intermodal Ports and Hydroelectric Storage Review",
+    "body": "Semiconductor wafer foundries in Dresden expanded extreme ultraviolet lithography cleanroom capacity by 16% during 2026-Q1. Wafer fabrication engineers calibrated lithography optics and photoresist metrology tools to boost microchip yield across automotive logic nodes. Cleanroom power conditioning units reduced submicron vibration disturbances inside lithography steppers and silicon etching chambers. Specialty silicon wafer suppliers signed multiyear ultrapure argon and lithography reticle delivery contracts for European fabs. Semiconductor packaging plants integrated automated die inspection stages adjacent to wafer lithography lines. Maritime container ports in Rotterdam and Antwerp upgraded intermodal rail gantry cranes to accelerate ship-to-train cargo transfers by 22%. Intermodal freight operators synchronized double-stack container train departures with deepwater berth arrival windows along North Sea terminals. Port customs platforms digitized intermodal bill-of-lading manifests to eliminate paper bottlenecks at harbor rail yards. Automated straddle carriers routed refrigerated intermodal containers directly onto electrified freight locomotives bound for inland distribution hubs. Harbor logistics planners expanded intermodal rail siding tracks to handle record container throughput without highway congestion. Alpine hydroelectric pumped-storage stations in Austria and Switzerland commissioned variable-speed reversible Francis turbines adding 4.2% reserve capacity in 2026. Hydroelectric reservoir operators stored surplus midday solar generation by pumping valley water into high-altitude glacial basins. Grid frequency controllers dispatched alpine hydroelectric generators within seconds whenever evening industrial demand surged across transmission corridors. Civil engineers reinforced hydroelectric penstock tunnels and spillway gates following ultrasonic structural inspections. Cross-border balancing markets rewarded pumped-storage hydroelectric plants for stabilizing regional grid voltage throughout seasonal weather shifts."
+  },
+  {
+    "id": "discourse_closure_and_trimming_eng",
+    "lang": "eng",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "eng",
+    "expected_routed_type": "Type1Inflected",
+    "expect_trimmed_connectives_min": 1,
+    "expect_closure_pair": [
+      "Frankfurt semiconductor grid modernization bond allocation reached $48B in 2026-Q1 under ECB oversight.",
+      "This bond allocation reduced semiconductor fab transmission tariffs by 3.5% across Frankfurt industrial parks."
+    ],
+    "forbidden_untrimmed_prefix": "However, Frankfurt semiconductor",
+    "title": "Frankfurt Semiconductor Grid Modernization Bond Allocation 2026",
+    "body": "Local amateur botanists cataloged wildflowers along quiet countryside footpaths during mild spring mornings. However, Frankfurt semiconductor grid modernization bond allocation reached $48B in 2026-Q1 under ECB oversight. This bond allocation reduced semiconductor fab transmission tariffs by 3.5% across Frankfurt industrial parks.\n\nNeighborhood pottery studios hosted weekend ceramic glazing workshops for hobbyists in suburban community halls. Municipal park rangers repainted wooden benches and picnic shelters near recreational duck ponds. Volunteer choir ensembles rehearsed traditional folk ballads inside historic parish auditoriums on Wednesday evenings. Regional cycling clubs mapped scenic gravel trails winding past orchards and heritage windmills. Small artisan bakeries introduced sourdough rye loaves milled from heritage grain varieties.\n\nPublic library branches organized afternoon storytelling sessions and board game tournaments for elementary school students. Community garden associations distributed compost bins and heirloom tomato seedlings to urban balcony planters. Amateur astronomy clubs scheduled telescope viewing nights on rural hilltops far from streetlamp glare. Local museum curators restored nineteenth-century textile looms and copper kitchenware for seasonal folk displays. Weekend flea markets featured vintage postcards, brass compasses, and handwoven wool scarves.\n\nBotanical conservatory volunteers misted tropical fern collections and repaired glass roof panes before autumn rains. Historic tramway enthusiasts polished wooden passenger carriages for ceremonial anniversary parades downtown. Culinary heritage festivals celebrated orchard cider pressing and regional cheese aging traditions."
+  },
+  {
+    "id": "discourse_unresolved_root_eng",
+    "lang": "eng",
+    "expected_verdict": "PASS_WITH_FLAG",
+    "expected_reasons": [
+      "UNRESOLVED_ANAPHORA"
+    ],
+    "expected_plugin_id": "eng",
+    "expected_routed_type": "Type1Inflected",
+    "expect_unresolved_anaphora": 1,
+    "title": "Frankfurt Grid Modernization Package and ECB Industrial Survey 2026",
+    "body": "This Frankfurt grid modernization package allocated $64B in 2026-Q2 across ECB member states to lower industrial electricity tariffs by 4.1%. Senior ECB economists in Frankfurt confirmed that the grid modernization package accelerated transformer manufacturing orders and high-voltage cable installations. Energy regulators noted that grid modernization auctions attracted competitive bids from turbine and switchgear engineering consortia.\n\nRegional rail freight operators expanded container shuttle schedules connecting inland steelworks with coastal export terminals. Industrial metrology laboratories certified automated ultrasonic weld scanners for pressure vessel fabrication plants. Port terminal upgrades trimmed customs inspection wait times by 15% across northern maritime corridors. Technical universities launched specialized power electronics fellowships co-funded by grid equipment manufacturers. Freight dispatchers reported higher locomotive utilization along electrified alpine cargo tunnels during spring schedules.\n\nMunicipal utilities retrofitted district heating exchangers to capture waste heat from industrial electrolysis facilities. Treasury debt agencies reported strong institutional demand for green infrastructure bonds maturing in 2036. Cross-border transmission dispatchers harmonized reserve sharing protocols ahead of summer cooling peaks. Independent manufacturing purchasing indices signaled steady capital equipment expansion throughout the remainder of 2026. Commercial banks maintained stable working-capital credit spreads for mid-sized precision engineering exporters. Automated warehouse robotics improved spare-parts fulfillment speed across continental logistics hubs. River navigation authorities completed lock gate refurbishments that improved barge transit reliability for bulk metallurgical raw materials. Regional apprenticeship boards certified twelve hundred additional high-voltage substation technicians across participating industrial districts."
+  },
+  {
+    "id": "early_reject_short_stub",
+    "lang": "eng",
+    "expected_verdict": "REJECT",
+    "expected_reasons": [
+      "INPUT_TOO_SHORT"
+    ],
+    "expected_plugin_id": "eng",
+    "expected_routed_type": "Type1Inflected",
+    "title": "Brief Market Flash",
+    "body": "Spot electricity prices remained unchanged in Tuesday morning trading while regional grid operators reported normal reserve margins across urban distribution substations."
+  }
+]

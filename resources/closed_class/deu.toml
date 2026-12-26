@@ -1,0 +1,69 @@
+# Minimal German closed-class configuration for Phase 1 regression testing.
+lang = "deu"
+
+stopwords = [
+    "als",
+    "am",
+    "an",
+    "auch",
+    "auf",
+    "aus",
+    "bei",
+    "das",
+    "dem",
+    "den",
+    "der",
+    "des",
+    "die",
+    "ein",
+    "eine",
+    "einem",
+    "einer",
+    "für",
+    "im",
+    "in",
+    "ist",
+    "mit",
+    "nach",
+    "sowie",
+    "über",
+    "um",
+    "und",
+    "von",
+    "vor",
+    "wurde",
+    "wurden",
+    "zu",
+    "zum",
+    "zur",
+]
+
+anaphoric_starts = [
+    "diese",
+    "diesem",
+    "diesen",
+    "dieser",
+    "dieses",
+]
+
+discourse_connectives = [
+    "andernfalls",
+    "stattdessen",
+]
+
+trimmable_connectives = [
+    "außerdem",
+    "darüber hinaus",
+    "jedoch",
+    "zudem",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "er",
+    "es",
+    "ihr",
+    "ihre",
+    "sie",
+]

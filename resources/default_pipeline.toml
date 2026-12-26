@@ -1,0 +1,31 @@
+# Default Phase 0 PipelineConfig baseline.
+b_max = 512
+b_title_cap = 96
+min_body_tokens = 200
+kappa_ppm = 600000
+b_min = 64
+
+bm25_k1 = 1.2
+bm25_b = 0.75
+bm25_delta = 1.0
+tau = [1.5, 1.3, 1.0]
+gamma = [0.25, 0.10, 0.20]
+alpha = [0.45, 0.30, 0.25]
+lead_beta = 2.0
+laplacian_lambda = 0.5
+s_scale = 1000000
+
+mu = [40, 35, 15, 10]
+g_sat = [0, 100, 135, 150, 155]
+h_chain = [0, 100, 140, 155, 160]
+d_max = 2
+theta_p = 15
+theta_q = 100
+
+base_type = [160, 140, 120, 100]
+zone_boost = [150, 120, 100]
+g_tf = [0, 100, 130, 145, 155]
+k_max = 64
+min_sparse_terms = 3
+max_summary_nid_ppm = 750000
+include_cili_in_sparse_vector = false

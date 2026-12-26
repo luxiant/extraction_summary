@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sum-core",
+    "crates/sum-oracle",
+    "crates/sum-lang",
+    "crates/sum-py",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.dependencies]
+# Approved runtime crate whitelist
+unicode-normalization = "0.1.26"
+unicode-segmentation = "1.14.0"
+sha2 = "0.10.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "1.0"
+sprs = { version = "0.11.6", default-features = false }
+sprs-ldl = "0.10.0"
+tokenizers = { version = "0.23.2", default-features = false, features = ["fancy-regex"] }
+fst = "0.4.7"
+daachorse = "3.0.3"
+pyo3 = { version = "0.30.1", features = ["macros"] }
+rayon = "1.12.0"
+
+# Approved dev/test crate whitelist
+proptest = "1.12.0"
