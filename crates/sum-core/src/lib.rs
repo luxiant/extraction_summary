@@ -7,6 +7,7 @@
 pub mod barrier;
 pub mod blocks;
 pub mod chains;
+pub mod concept;
 pub mod config;
 pub mod discourse;
 pub mod features;
@@ -17,6 +18,7 @@ pub mod sais;
 pub mod stage_a3;
 pub mod track_b;
 pub mod types;
+pub mod wsd;
 
 /// Encode a byte slice as a lowercase hexadecimal string.
 #[must_use]

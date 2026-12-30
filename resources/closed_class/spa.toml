@@ -1,0 +1,114 @@
+# Spanish closed-class lexical inventory and discourse guard configuration.
+lang = "spa"
+
+stopwords = [
+    "a",
+    "al",
+    "ante",
+    "como",
+    "con",
+    "contra",
+    "de",
+    "del",
+    "desde",
+    "durante",
+    "e",
+    "el",
+    "en",
+    "entre",
+    "era",
+    "es",
+    "esta",
+    "estas",
+    "este",
+    "estos",
+    "fue",
+    "fueron",
+    "ha",
+    "han",
+    "hasta",
+    "la",
+    "las",
+    "lo",
+    "los",
+    "más",
+    "mediante",
+    "o",
+    "para",
+    "pero",
+    "por",
+    "que",
+    "se",
+    "según",
+    "sin",
+    "sobre",
+    "son",
+    "su",
+    "sus",
+    "también",
+    "un",
+    "una",
+    "unas",
+    "uno",
+    "unos",
+    "y",
+]
+
+sentence_initial_demonstratives = [
+    "dicha",
+    "dichas",
+    "dicho",
+    "dichos",
+    "esa",
+    "esas",
+    "ese",
+    "esos",
+    "esta",
+    "estas",
+    "este",
+    "estos",
+]
+
+anaphoric_starts = [
+    "dicha",
+    "dichas",
+    "dicho",
+    "dichos",
+    "esa",
+    "esas",
+    "ese",
+    "esos",
+    "esta",
+    "estas",
+    "este",
+    "estos",
+    "tales",
+]
+
+discourse_connectives = [
+    "de lo contrario",
+    "en su lugar",
+    "por el contrario",
+]
+
+trimmable_connectives = [
+    "además",
+    "asimismo",
+    "no obstante",
+    "por consiguiente",
+    "por otra parte",
+    "por tanto",
+    "sin embargo",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "él",
+    "ella",
+    "ellas",
+    "ello",
+    "ellos",
+    "su",
+    "sus",
+]

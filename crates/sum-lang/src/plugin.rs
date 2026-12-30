@@ -1,4 +1,4 @@
-//! Mechanical language plugin trait boundary and `Type0FallbackPlugin` scaffold.
+//! Mechanical language plugin trait boundary and `Type0FallbackPlugin` sentence/word segmenter.
 
 use unicode_normalization::UnicodeNormalization;
 use unicode_segmentation::UnicodeSegmentation;
@@ -24,7 +24,7 @@ pub trait LanguagePlugin: Send + Sync {
     /// Deterministically segment text into non-empty trimmed sentences.
     fn segment_sentences(&self, text: &str) -> Vec<String>;
 
-    /// Extract normalized lowercase lexical word tokens for indexing.
+    /// Extract normalized lowercase lexical word tokens for Type 0 fallback indexing.
     fn extract_lexical_tokens(&self, text: &str) -> Vec<String>;
 
     /// Extract NFC-normalized surface word tokens preserving case for slot extraction.
@@ -33,19 +33,32 @@ pub trait LanguagePlugin: Send + Sync {
 
 const fn is_extended_sentence_terminator(ch: char) -> bool {
     // Devanagari Danda (U+0964), Double Danda (U+0965), Arabic Question Mark (U+061F),
-    // Arabic Full Stop (U+06D4).
-    matches!(ch, '\u{0964}' | '\u{0965}' | '\u{061F}' | '\u{06D4}')
+    // Arabic Full Stop (U+06D4), Ol Chiki Mucaad (U+1C7E..=U+1C7F), Meetei Mayek Cheikhei (U+ABEB).
+    matches!(
+        ch,
+        '\u{0964}' | '\u{0965}' | '\u{061F}' | '\u{06D4}' | '\u{1C7E}' | '\u{1C7F}' | '\u{ABEB}'
+    )
 }
 
 const fn is_sentence_closer(ch: char) -> bool {
     matches!(
         ch,
-        '"' | '\'' | ')' | ']' | '}' | '\u{2019}' | '\u{201D}' | '\u{00BB}' | '\u{300D}' | '\u{300F}'
+        '"'
+            | '\''
+            | ')'
+            | ']'
+            | '}'
+            | '\u{2019}'
+            | '\u{201D}'
+            | '\u{00BB}'
+            | '\u{300D}'
+            | '\u{300F}'
     )
 }
 
-/// Split a UAX #29 sentence candidate further on Devanagari Danda (`।`/`॥`) and Arabic `؟`/`۔`
-/// boundaries even when unspaced, keeping consecutive terminators and trailing quotes attached.
+/// Split a UAX #29 sentence candidate further on Devanagari Danda (`।`/`॥`), Arabic `؟`/`۔`,
+/// Ol Chiki `᱾`, and Meetei `꯫` boundaries even when unspaced, keeping consecutive terminators
+/// and trailing quotes attached.
 fn split_extended_boundaries(segment: &str, out: &mut Vec<String>) {
     let mut start = 0usize;
     let mut iter = segment.char_indices().peekable();
@@ -77,8 +90,8 @@ fn split_extended_boundaries(segment: &str, out: &mut Vec<String>) {
     }
 }
 
-/// Zero-resource fallback plugin implementing Unicode NFC + UAX #29 segmentation
-/// with Devanagari Danda (`।`/`॥`) and Arabic `؟` sentence boundary extensions.
+/// Zero-resource sentence and fallback word segmenter implementing Unicode NFC + UAX #29 segmentation
+/// with Devanagari Danda (`।`/`॥`), Arabic `؟`/`۔`, Ol Chiki `᱾`, and Meetei `꯫` boundary extensions.
 #[derive(Debug, Clone)]
 pub struct Type0FallbackPlugin {
     plugin_id: String,
@@ -148,7 +161,6 @@ mod tests {
     fn segmenter_splits_devanagari_danda_and_arabic_question_mark() {
         let plugin = Type0FallbackPlugin::default();
 
-        // Hindi with single Danda, unspaced single Danda, and Double Danda.
         let hindi = "भारत ने नई नीति की घोषणा की।इसके तहत निवेश बढ़ेगा॥ अगला चरण कल शुरू होगा।";
         let hi_sents = plugin.segment_sentences(hindi);
         assert_eq!(
@@ -160,12 +172,10 @@ mod tests {
             ]
         );
 
-        // Verify Hindi word segmentation preserves matras attached to consonant bases.
         let hi_words = plugin.extract_lexical_tokens(&hi_sents[0]);
         assert!(hi_words.contains(&"घोषणा".to_owned()));
         assert!(hi_words.contains(&"नीति".to_owned()));
 
-        // Arabic with question mark `؟` (both spaced and unspaced) and full stop.
         let arabic = "هل ينجح المشروع الجديد؟أعلنت الوزارة الخطة اليوم. وستبدأ المرحلة غداً؟";
         let ar_sents = plugin.segment_sentences(arabic);
         assert_eq!(
@@ -177,7 +187,6 @@ mod tests {
             ]
         );
 
-        // Japanese and Chinese ideographic full stops.
         let jpn = "政府は新しい経済対策を発表した。来月から実施される予定だ。";
         assert_eq!(plugin.segment_sentences(jpn).len(), 2);
     }

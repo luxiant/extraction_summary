@@ -1,0 +1,82 @@
+# Japanese closed-class lexical inventory and discourse guard configuration.
+lang = "jpn"
+
+stopwords = [
+    "ある",
+    "いる",
+    "お",
+    "および",
+    "から",
+    "が",
+    "こと",
+    "これ",
+    "する",
+    "その",
+    "ため",
+    "だ",
+    "で",
+    "です",
+    "と",
+    "な",
+    "など",
+    "なる",
+    "に",
+    "の",
+    "は",
+    "へ",
+    "ます",
+    "も",
+    "や",
+    "より",
+    "れる",
+    "を",
+]
+
+sentence_initial_demonstratives = [
+    "こうした",
+    "この",
+    "これら",
+    "その",
+    "それらの",
+]
+
+anaphoric_starts = [
+    "こうした",
+    "この",
+    "これ",
+    "これら",
+    "その",
+    "それら",
+    "同計画",
+    "同施策",
+]
+
+discourse_connectives = [
+    "さもなければ",
+    "その代わり",
+    "これに対し",
+]
+
+trimmable_connectives = [
+    "さらに",
+    "しかし",
+    "したがって",
+    "一方で",
+    "加えて",
+    "また",
+]
+
+pro_drop_subject_markers = [
+    "が",
+    "は",
+    "も",
+]
+
+pronouns = [
+    "かれ",
+    "これ",
+    "それ",
+    "彼",
+    "彼女",
+    "彼ら",
+]

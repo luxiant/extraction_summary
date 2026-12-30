@@ -1,10 +1,14 @@
 //! Pure safe Rust `O(L)` SA-IS suffix array construction, `O(L)` Kasai LCP array,
-//! and LCP-interval-stack left/right-maximal repeat (`MR`) extraction.
+//! and LCP-interval-stack left/right-maximal repeat (`MR`) extraction over morphological
+//! token streams and Type 0 character/word fallback sequences.
 
 use std::collections::{BTreeMap, BTreeSet};
 
 use unicode_normalization::UnicodeNormalization;
 use unicode_segmentation::UnicodeSegmentation;
+
+use crate::barrier::morph_gap_is_clean;
+use crate::types::{MorphRole, MorphToken};
 
 /// Base value for unique segment/clause boundary sentinels (`>= 0x110000`, above all Unicode scalar values).
 pub const SENTINEL_BASE: u32 = 0x0011_0000;
@@ -378,14 +382,14 @@ pub const fn is_unspaced_script_char(ch: char) -> bool {
     )
 }
 
-/// Determine whether a document should use character-level SA-IS (for unspaced CJK/SE-Asian text)
-/// or word-token-level SA-IS (for space-delimited scripts).
+/// Determine whether a Type 0 fallback document should use character-level SA-IS
+/// (for unspaced CJK/SE-Asian text) or word-token-level SA-IS (for space-delimited scripts).
 #[must_use]
 pub fn is_unspaced_document(lang: &str, title: &str, sentences: &[String]) -> bool {
     let code = lang.trim().to_ascii_lowercase();
     if matches!(
         code.as_str(),
-        "jpn" | "zho" | "cmn" | "yue" | "tha" | "lao" | "khm" | "mya"
+        "jpn" | "zho" | "cmn" | "yue" | "tha" | "lao" | "khm" | "mya" | "ja" | "zh" | "th"
     ) {
         return true;
     }
@@ -406,16 +410,20 @@ pub fn is_unspaced_document(lang: &str, title: &str, sentences: &[String]) -> bo
     alnum > 0 && unspaced * 5 >= alnum
 }
 
-/// Document-level maximal repeat (`MR`) item with exact sentence attribution.
+/// Document-level maximal repeat (`MR`) item with exact sentence attribution and surface span recovery.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct MaximalRepeat {
     /// Deterministic sequential ID assigned by ascending `(earliest_seg, earliest_char_offset, len)`.
     pub mr_id: usize,
-    /// Canonical lowercase NFC phrase string (exact substring of normalized lowercased text).
+    /// Normalized canonical phrase key.
     pub canonical_phrase: String,
-    /// Number of units (words in spaced mode, characters in unspaced mode, `>= 2`).
+    /// Verbatim NFC surface span (`byte_start..byte_end`) recovered from the earliest occurrence.
+    pub surface_phrase: String,
+    /// Constituent morphological `canonical_key` sequence (empty in Type 0 fallback mode).
+    pub canonical_keys: Vec<String>,
+    /// Number of units (morphemes in token mode, words/characters in Type 0 fallback, `>= 2`).
     pub unit_len: usize,
-    /// Whether this phrase consists of 2 or more words (or `>= 2` characters in unspaced mode).
+    /// Whether this phrase consists of 2 or more units.
     pub is_multiword: bool,
     /// Total occurrences across title and body (`>= 2`).
     pub total_count: usize,
@@ -435,14 +443,35 @@ impl MaximalRepeat {
     }
 }
 
-/// Extract document-level [`MaximalRepeat`] phrases across `title` and `body_sentences`
-/// without ever crossing sentence or clause punctuation boundaries.
+/// Extract document-level [`MaximalRepeat`] phrases without morphological tokens (Type 0 fallback).
 #[must_use]
 pub fn extract_document_maximal_repeats(
     lang: &str,
     title: &str,
     body_sentences: &[String],
 ) -> Vec<MaximalRepeat> {
+    extract_document_maximal_repeats_with_tokens(lang, title, &[], body_sentences, &[])
+}
+
+/// Extract document-level [`MaximalRepeat`] phrases across `title` and `body_sentences`.
+///
+/// When [`MorphToken`] streams are present, runs `O(L)` SA-IS + Kasai LCP over non-punctuation
+/// `canonical_key` ID sequences (isolating sentence and punctuation boundaries with unique sentinels),
+/// excludes function-only repeats, and recovers the verbatim surface phrase via `byte_start..byte_end`.
+/// When [`MorphToken`] streams are empty, preserves the Type 0 character/word fallback path.
+#[must_use]
+pub fn extract_document_maximal_repeats_with_tokens(
+    lang: &str,
+    title: &str,
+    title_tokens: &[MorphToken],
+    body_sentences: &[String],
+    body_tokens: &[Vec<MorphToken>],
+) -> Vec<MaximalRepeat> {
+    let has_morph_tokens = !title_tokens.is_empty() || body_tokens.iter().any(|t| !t.is_empty());
+    if has_morph_tokens {
+        return extract_morph_mode_mrs(title, title_tokens, body_sentences, body_tokens);
+    }
+
     let unspaced = is_unspaced_document(lang, title, body_sentences);
     if unspaced {
         extract_char_mode_mrs(title, body_sentences)
@@ -451,14 +480,260 @@ pub fn extract_document_maximal_repeats(
     }
 }
 
+fn extract_morph_mode_mrs<'a>(
+    title: &str,
+    title_tokens: &'a [MorphToken],
+    body_sentences: &[String],
+    body_tokens: &'a [Vec<MorphToken>],
+) -> Vec<MaximalRepeat> {
+    struct MorphSegment<'a> {
+        seg_idx: usize,
+        nfc_text: String,
+        tokens: Vec<&'a MorphToken>,
+        char_starts: Vec<usize>,
+    }
+
+    let build_seg = |seg_idx: usize, raw: &str, toks: &'a [MorphToken]| -> MorphSegment<'a> {
+        let nfc_text: String = raw.nfc().collect();
+        let mut byte_to_char = BTreeMap::new();
+        for (c_idx, (b_idx, _)) in nfc_text.char_indices().enumerate() {
+            byte_to_char.insert(b_idx, c_idx);
+        }
+        byte_to_char.insert(nfc_text.len(), nfc_text.chars().count());
+
+        let mut filtered = Vec::new();
+        let mut char_starts = Vec::new();
+        for tok in toks {
+            if tok.role == MorphRole::Punctuation || tok.canonical_key.is_empty() {
+                continue;
+            }
+            if !tok.is_valid_in(&nfc_text) {
+                continue;
+            }
+            let c_start = byte_to_char.get(&tok.byte_start).copied().unwrap_or_else(|| {
+                nfc_text[..tok.byte_start].chars().count()
+            });
+            filtered.push(tok);
+            char_starts.push(c_start);
+        }
+
+        MorphSegment {
+            seg_idx,
+            nfc_text,
+            tokens: filtered,
+            char_starts,
+        }
+    };
+
+    let mut segments = Vec::with_capacity(1 + body_sentences.len());
+    if !title.trim().is_empty() {
+        segments.push(build_seg(0, title, title_tokens));
+    }
+    for (i, sent) in body_sentences.iter().enumerate() {
+        let toks = body_tokens.get(i).map_or(&[][..], Vec::as_slice);
+        segments.push(build_seg(i + 1, sent, toks));
+    }
+
+    let mut vocab_set: BTreeSet<&str> = BTreeSet::new();
+    for seg in &segments {
+        for tok in &seg.tokens {
+            vocab_set.insert(tok.canonical_key.as_str());
+        }
+    }
+    if vocab_set.is_empty() {
+        return Vec::new();
+    }
+
+    let mut vocab_to_id: BTreeMap<&str, u32> = BTreeMap::new();
+    for (idx, key) in vocab_set.into_iter().enumerate() {
+        vocab_to_id.insert(key, (idx + 1) as u32);
+    }
+
+    let mut seq: Vec<u32> = Vec::new();
+    // `(seg_slot, token_idx_in_seg)`
+    let mut origin: Vec<(usize, usize)> = Vec::new();
+    let mut next_sentinel_id = SENTINEL_BASE;
+
+    for (seg_slot, seg) in segments.iter().enumerate() {
+        for (t_idx, tok) in seg.tokens.iter().enumerate() {
+            if t_idx > 0 {
+                let prev_end = seg.tokens[t_idx - 1].byte_end;
+                let curr_start = tok.byte_start;
+                if prev_end > curr_start || !morph_gap_is_clean(&seg.nfc_text[prev_end..curr_start])
+                {
+                    seq.push(next_sentinel_id);
+                    origin.push((seg_slot, t_idx));
+                    next_sentinel_id += 1;
+                }
+            }
+            seq.push(vocab_to_id[tok.canonical_key.as_str()]);
+            origin.push((seg_slot, t_idx));
+        }
+        seq.push(next_sentinel_id);
+        origin.push((seg_slot, 0));
+        next_sentinel_id += 1;
+    }
+
+    struct MorphMrAccum {
+        surface_phrase: String,
+        canonical_keys: Vec<String>,
+        unit_len: usize,
+        total_count: usize,
+        in_title: bool,
+        sent_map: BTreeMap<usize, u32>,
+        earliest: (usize, usize),
+    }
+
+    let raw_mrs = extract_raw_maximal_repeats(&seq, 2);
+    let mut grouped: BTreeMap<String, MorphMrAccum> = BTreeMap::new();
+
+    for rm in raw_mrs {
+        let unit_len = rm.pattern.len();
+        let (seg0_slot, t0_idx) = origin[rm.positions[0]];
+        let seg0 = &segments[seg0_slot];
+        let slice0 = &seg0.tokens[t0_idx..t0_idx + unit_len];
+
+        // Exclude function-only or number-only maximal repeats: require >= 1 content morpheme.
+        if !slice0.iter().any(|t| t.role == MorphRole::Content) {
+            continue;
+        }
+
+        let canonical_keys: Vec<String> = slice0.iter().map(|t| t.canonical_key.clone()).collect();
+        let mut canonical_phrase = String::new();
+        for m in 0..unit_len {
+            canonical_phrase.push_str(&slice0[m].canonical_key);
+            if m + 1 < unit_len {
+                let gap = &seg0.nfc_text[slice0[m].byte_end..slice0[m + 1].byte_start];
+                if gap.contains('-') {
+                    canonical_phrase.push('-');
+                } else if !gap.is_empty() {
+                    canonical_phrase.push(' ');
+                } else {
+                    let attach_directly = slice0[m].canonical_key.ends_with('\'')
+                        || slice0[m].canonical_key.ends_with('\u{2019}')
+                        || slice0[m]
+                            .canonical_key
+                            .chars()
+                            .next_back()
+                            .is_some_and(is_unspaced_script_char)
+                        || slice0[m + 1]
+                            .canonical_key
+                            .chars()
+                            .next()
+                            .is_some_and(is_unspaced_script_char);
+                    if !attach_directly {
+                        canonical_phrase.push(' ');
+                    }
+                }
+            }
+        }
+        if canonical_phrase.trim().is_empty() {
+            continue;
+        }
+
+        for &pos in &rm.positions {
+            let (seg_slot, t_start) = origin[pos];
+            let seg = &segments[seg_slot];
+            let t_end = t_start + unit_len - 1;
+            let byte_start = seg.tokens[t_start].byte_start;
+            let byte_end = seg.tokens[t_end].byte_end;
+            let occ_surface = seg.nfc_text[byte_start..byte_end].to_owned();
+            let loc = (seg.seg_idx, seg.char_starts[t_start]);
+
+            let entry = grouped
+                .entry(canonical_phrase.clone())
+                .or_insert_with(|| MorphMrAccum {
+                    surface_phrase: occ_surface.clone(),
+                    canonical_keys: canonical_keys.clone(),
+                    unit_len,
+                    total_count: 0,
+                    in_title: false,
+                    sent_map: BTreeMap::new(),
+                    earliest: (usize::MAX, usize::MAX),
+                });
+            entry.total_count += 1;
+            if seg.seg_idx == 0 {
+                entry.in_title = true;
+            } else {
+                *entry.sent_map.entry(seg.seg_idx - 1).or_insert(0) += 1;
+            }
+            if loc < entry.earliest {
+                entry.earliest = loc;
+                entry.surface_phrase = occ_surface;
+                entry.canonical_keys.clone_from(&canonical_keys);
+                entry.unit_len = unit_len;
+            }
+        }
+    }
+
+    let mut items: Vec<_> = grouped
+        .into_iter()
+        .filter(|(_, acc)| acc.total_count >= 2)
+        .map(|(canonical_phrase, acc)| {
+            (
+                acc.earliest,
+                acc.unit_len,
+                canonical_phrase,
+                acc.surface_phrase,
+                acc.canonical_keys,
+                acc.total_count,
+                acc.in_title,
+                acc.sent_map.into_iter().collect::<Vec<(usize, u32)>>(),
+            )
+        })
+        .collect();
+
+    items.sort_by(|a, b| {
+        a.0.cmp(&b.0)
+            .then_with(|| a.1.cmp(&b.1))
+            .then_with(|| a.2.cmp(&b.2))
+    });
+
+    items
+        .into_iter()
+        .enumerate()
+        .map(
+            |(
+                mr_id,
+                (
+                    earliest_location,
+                    unit_len,
+                    canonical_phrase,
+                    surface_phrase,
+                    canonical_keys,
+                    total_count,
+                    in_title,
+                    sentence_tf,
+                ),
+            )| MaximalRepeat {
+                mr_id,
+                canonical_phrase,
+                surface_phrase,
+                canonical_keys,
+                unit_len,
+                is_multiword: unit_len >= 2,
+                total_count,
+                in_title,
+                sentence_tf,
+                earliest_location,
+            },
+        )
+        .collect()
+}
+
 fn extract_char_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalRepeat> {
     let mut seq: Vec<u32> = Vec::new();
     // Map each position in `seq` back to `(seg_idx, char_offset)` where `seg_idx = 0` is title.
     let mut origin: Vec<(usize, usize)> = Vec::new();
+    let mut seg_nfc_chars: BTreeMap<usize, Vec<char>> = BTreeMap::new();
     let mut next_sentinel_id = SENTINEL_BASE;
 
     let mut push_segment = |seg_idx: usize, raw: &str| {
-        let lower_nfc: String = raw.to_lowercase().nfc().collect();
+        let nfc_orig: String = raw.nfc().collect();
+        let orig_chars: Vec<char> = nfc_orig.chars().collect();
+        let lower_nfc: String = nfc_orig.to_lowercase().nfc().collect();
+        seg_nfc_chars.insert(seg_idx, orig_chars);
+
         let mut need_boundary = false;
         for (char_pos, ch) in lower_nfc.chars().enumerate() {
             if ch.is_alphanumeric() {
@@ -520,10 +795,19 @@ fn extract_char_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
             }
         }
 
+        let surface_phrase = seg_nfc_chars
+            .get(&earliest.0)
+            .and_then(|chars| {
+                let end = earliest.1.saturating_add(rm.pattern.len());
+                (end <= chars.len()).then(|| chars[earliest.1..end].iter().collect::<String>())
+            })
+            .unwrap_or_else(|| phrase.clone());
+
         items.push((
             earliest,
             rm.pattern.len(),
             phrase,
+            surface_phrase,
             rm.count,
             in_title,
             sent_counts.into_iter().collect::<Vec<(usize, u32)>>(),
@@ -540,17 +824,28 @@ fn extract_char_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
         .into_iter()
         .enumerate()
         .map(
-            |(mr_id, (earliest_location, unit_len, canonical_phrase, total_count, in_title, sentence_tf))| {
-                MaximalRepeat {
-                    mr_id,
-                    canonical_phrase,
+            |(
+                mr_id,
+                (
+                    earliest_location,
                     unit_len,
-                    is_multiword: unit_len >= 2,
+                    canonical_phrase,
+                    surface_phrase,
                     total_count,
                     in_title,
                     sentence_tf,
-                    earliest_location,
-                }
+                ),
+            )| MaximalRepeat {
+                mr_id,
+                canonical_phrase,
+                surface_phrase,
+                canonical_keys: Vec::new(),
+                unit_len,
+                is_multiword: unit_len >= 2,
+                total_count,
+                in_title,
+                sentence_tf,
+                earliest_location,
             },
         )
         .collect()
@@ -563,31 +858,32 @@ fn gap_is_clean_phrase_connector(gap: &str) -> bool {
 fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalRepeat> {
     struct SegmentTokens {
         seg_idx: usize,
-        lower_text: String,
-        // `(token_str, byte_start, byte_end, char_start)`
+        nfc_text: String,
+        // `(lower_word, byte_start, byte_end, char_start)` in `nfc_text`
         words: Vec<(String, usize, usize, usize)>,
     }
 
     let build_seg = |seg_idx: usize, raw: &str| -> SegmentTokens {
-        let lower_text: String = raw.to_lowercase().nfc().collect();
+        let nfc_text: String = raw.nfc().collect();
         let mut byte_to_char = BTreeMap::new();
-        for (c_idx, (b_idx, _)) in lower_text.char_indices().enumerate() {
+        for (c_idx, (b_idx, _)) in nfc_text.char_indices().enumerate() {
             byte_to_char.insert(b_idx, c_idx);
         }
-        byte_to_char.insert(lower_text.len(), lower_text.chars().count());
+        byte_to_char.insert(nfc_text.len(), nfc_text.chars().count());
 
         let mut words = Vec::new();
-        for (b_start, word) in lower_text.unicode_word_indices() {
+        for (b_start, word) in nfc_text.unicode_word_indices() {
             if !word.chars().any(char::is_alphanumeric) {
                 continue;
             }
             let b_end = b_start + word.len();
             let c_start = byte_to_char.get(&b_start).copied().unwrap_or(0);
-            words.push((word.to_owned(), b_start, b_end, c_start));
+            let lower_word: String = word.to_lowercase().nfc().collect();
+            words.push((lower_word, b_start, b_end, c_start));
         }
         SegmentTokens {
             seg_idx,
-            lower_text,
+            nfc_text,
             words,
         }
     };
@@ -620,7 +916,7 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
         for (w_idx, (word, b_start, _, _)) in seg.words.iter().enumerate() {
             if w_idx > 0 {
                 let prev_end = seg.words[w_idx - 1].2;
-                let gap = &seg.lower_text[prev_end..*b_start];
+                let gap = &seg.nfc_text[prev_end..*b_start];
                 if !gap_is_clean_phrase_connector(gap) {
                     seq.push(next_sentinel_id);
                     origin.push((seg_slot, w_idx));
@@ -637,6 +933,7 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
     }
 
     struct WordMrAccum {
+        surface_phrase: String,
         unit_len: usize,
         total_count: usize,
         in_title: bool,
@@ -655,10 +952,12 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
             let w_end = w_start + unit_len - 1;
             let byte_start = seg.words[w_start].1;
             let byte_end = seg.words[w_end].2;
-            let surface_slice = seg.lower_text[byte_start..byte_end].to_owned();
+            let verbatim_surface = seg.nfc_text[byte_start..byte_end].to_owned();
+            let lower_key: String = verbatim_surface.to_lowercase().nfc().collect();
             let loc = (seg.seg_idx, seg.words[w_start].3);
 
-            let entry = grouped.entry(surface_slice).or_insert_with(|| WordMrAccum {
+            let entry = grouped.entry(lower_key).or_insert_with(|| WordMrAccum {
+                surface_phrase: verbatim_surface.clone(),
                 unit_len,
                 total_count: 0,
                 in_title: false,
@@ -673,6 +972,7 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
             }
             if loc < entry.earliest {
                 entry.earliest = loc;
+                entry.surface_phrase = verbatim_surface;
             }
         }
     }
@@ -685,6 +985,7 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
                 acc.earliest,
                 acc.unit_len,
                 phrase,
+                acc.surface_phrase,
                 acc.total_count,
                 acc.in_title,
                 acc.sent_map.into_iter().collect::<Vec<(usize, u32)>>(),
@@ -702,17 +1003,28 @@ fn extract_word_mode_mrs(title: &str, body_sentences: &[String]) -> Vec<MaximalR
         .into_iter()
         .enumerate()
         .map(
-            |(mr_id, (earliest_location, unit_len, canonical_phrase, total_count, in_title, sentence_tf))| {
-                MaximalRepeat {
-                    mr_id,
-                    canonical_phrase,
+            |(
+                mr_id,
+                (
+                    earliest_location,
                     unit_len,
-                    is_multiword: unit_len >= 2,
+                    canonical_phrase,
+                    surface_phrase,
                     total_count,
                     in_title,
                     sentence_tf,
-                    earliest_location,
-                }
+                ),
+            )| MaximalRepeat {
+                mr_id,
+                canonical_phrase,
+                surface_phrase,
+                canonical_keys: Vec::new(),
+                unit_len,
+                is_multiword: unit_len >= 2,
+                total_count,
+                in_title,
+                sentence_tf,
+                earliest_location,
             },
         )
         .collect()
@@ -770,7 +1082,6 @@ mod tests {
             if positions.len() < 2 {
                 continue;
             }
-            // Right-maximal: no non-sentinel extension `Pc` keeps all `positions.len()` occurrences.
             let mut right_same = false;
             if let Some(&p0) = positions.first() {
                 if p0 + pattern.len() < n && !is_sentinel(seq[p0 + pattern.len()]) {
@@ -787,7 +1098,6 @@ mod tests {
                 continue;
             }
 
-            // Left-maximal: no non-sentinel extension `cP` keeps all `positions.len()` occurrences.
             let mut left_same = false;
             if let Some(&p0) = positions.first() {
                 if p0 > 0 && !is_sentinel(seq[p0 - 1]) {
@@ -843,6 +1153,79 @@ mod tests {
         assert!(mrs.iter().any(|m| m.canonical_phrase == "送電網の広域連系"));
     }
 
+    #[test]
+    fn morph_token_mode_extracts_morpheme_aligned_cjk_mrs_and_excludes_function_only_mrs() {
+        let s0 = "送電網の広域連系では効果が確認された。";
+        let s1 = "地域間で送電網の広域連系では安定が進む。";
+        let build_tokens = |text: &str, specs: &[(&str, &str, MorphRole)]| -> Vec<MorphToken> {
+            let mut cursor = 0usize;
+            let mut out = Vec::new();
+            for &(surf, key, role) in specs {
+                let rel = text[cursor..].find(surf).unwrap();
+                let start = cursor + rel;
+                let end = start + surf.len();
+                out.push(MorphToken {
+                    byte_start: start,
+                    byte_end: end,
+                    surface: surf.to_owned(),
+                    canonical_key: key.to_owned(),
+                    role,
+                });
+                cursor = end;
+            }
+            out
+        };
+
+        let t0 = build_tokens(
+            s0,
+            &[
+                ("送電網", "送電網", MorphRole::Content),
+                ("の", "の", MorphRole::Function),
+                ("広域", "広域", MorphRole::Content),
+                ("連系", "連系", MorphRole::Content),
+                ("で", "で", MorphRole::Function),
+                ("は", "は", MorphRole::Function),
+                ("効果", "効果", MorphRole::Content),
+                ("が", "が", MorphRole::Function),
+                ("確認", "確認", MorphRole::Content),
+                ("さ", "する", MorphRole::Function),
+                ("れ", "れる", MorphRole::Function),
+                ("た", "た", MorphRole::Function),
+                ("。", "。", MorphRole::Punctuation),
+            ],
+        );
+        let t1 = build_tokens(
+            s1,
+            &[
+                ("地域間", "地域間", MorphRole::Content),
+                ("で", "で", MorphRole::Function),
+                ("送電網", "送電網", MorphRole::Content),
+                ("の", "の", MorphRole::Function),
+                ("広域", "広域", MorphRole::Content),
+                ("連系", "連系", MorphRole::Content),
+                ("で", "で", MorphRole::Function),
+                ("は", "は", MorphRole::Function),
+                ("安定", "安定", MorphRole::Content),
+                ("が", "が", MorphRole::Function),
+                ("進む", "進む", MorphRole::Content),
+                ("。", "。", MorphRole::Punctuation),
+            ],
+        );
+
+        let mrs = extract_document_maximal_repeats_with_tokens(
+            "jpn",
+            "",
+            &[],
+            &[s0.to_owned(), s1.to_owned()],
+            &[t0, t1],
+        );
+        // Must recover morpheme-aligned phrase and never emit pure-function `では`.
+        assert!(mrs
+            .iter()
+            .any(|m| m.surface_phrase.starts_with("送電網の広域連系")));
+        assert!(!mrs.iter().any(|m| m.canonical_phrase == "では"));
+    }
+
     proptest! {
         #![proptest_config(ProptestConfig::with_cases(256))]
 
@@ -851,7 +1234,6 @@ mod tests {
             raw_tokens in prop::collection::vec(0u32..8u32, 0..=48),
             min_len in 1usize..=4,
         ) {
-            // Inject unique sentinels whenever token == 7 to exercise multi-sentence boundaries too.
             let mut next_sent = SENTINEL_BASE;
             let seq: Vec<u32> = raw_tokens
                 .into_iter()

@@ -174,7 +174,10 @@ impl TokenCostOracle for HfTokenCostOracle {
 const fn is_cjk_unit(ch: char) -> bool {
     matches!(
         ch as u32,
-        0x3000..=0x30FF
+        0x0E00..=0x0EFF
+            | 0x1000..=0x109F
+            | 0x1780..=0x17FF
+            | 0x3000..=0x30FF
             | 0x3400..=0x4DBF
             | 0x4E00..=0x9FFF
             | 0xF900..=0xFAFF

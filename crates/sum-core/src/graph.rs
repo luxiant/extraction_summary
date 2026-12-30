@@ -142,14 +142,12 @@ pub fn solve_convex_laplacian(
         }
     }
 
-    // Layer 2: Feature [N..N+M) <-> Feature [N..N+M) ontology slot (empty in Phase 1)
-    let gamma_onto = cfg.gamma.0;
-    if gamma_onto > 0.0 {
-        for &(f1, f2, raw_w) in ontology_edges {
-            if f1 < m && f2 < m && f1 != f2 && raw_w > 0.0 && raw_w.is_finite() {
-                let (lo, hi) = if f1 < f2 { (f1, f2) } else { (f2, f1) };
-                *undirected_edges.entry((n + lo, n + hi)).or_insert(0.0) += gamma_onto * raw_w;
-            }
+    // Layer 2: Feature [N..N+M) <-> Feature [N..N+M) 1-hop (`gamma.0 = 0.25`) and
+    // 2-hop (`gamma.1 = 0.10`) ontology edges emitted by `sum_core::wsd`.
+    for &(f1, f2, edge_w) in ontology_edges {
+        if f1 < m && f2 < m && f1 != f2 && edge_w > 0.0 && edge_w.is_finite() {
+            let (lo, hi) = if f1 < f2 { (f1, f2) } else { (f2, f1) };
+            *undirected_edges.entry((n + lo, n + hi)).or_insert(0.0) += edge_w;
         }
     }
 
@@ -345,5 +343,68 @@ mod tests {
         let solved = solve_convex_laplacian(&cfg, 2, 1, &[0, 0], &bundle, &[]).unwrap();
         assert_eq!(solved.quantized_scores.len(), 2);
         assert!(solved.sentence_priors[0] > 0.0);
+    }
+
+    #[test]
+    fn ontology_edges_diffuse_mass_across_1_hop_and_2_hop_concept_neighbors() {
+        let mut cfg = PipelineConfig::default();
+        // Zero out block coupling and positional lead decay so Layer 2 ontology diffusion
+        // is measured in pure isolation against an equal-prior control sentence.
+        cfg.gamma.2 = 0.0;
+        cfg.alpha = (0.65, 0.35, 0.0);
+        let stop = BTreeSet::new();
+        let title = "Monetary Liquidity";
+        let sents = vec![
+            "Monetary liquidity stabilized.".to_owned(),
+            "Monetary liquidity expanded.".to_owned(),
+            "Monetary liquidity strengthened.".to_owned(),
+            "Monetary liquidity recovered.".to_owned(),
+            "Regional museums hosted exhibitions.".to_owned(),
+            "Seasonal concerts drew audiences.".to_owned(),
+            "Pavement repairs continued.".to_owned(),
+            "Benchmark yields adjusted.".to_owned(),
+        ];
+        let bundle = extract_document_features(&cfg, "eng", title, &sents, &stop);
+        let fid_liq = bundle
+            .catalog
+            .iter()
+            .find(|f| f.canonical_key == "lex:liquidity")
+            .unwrap()
+            .feature_id;
+        let fid_yield = bundle
+            .catalog
+            .iter()
+            .find(|f| f.canonical_key == "lex:yields")
+            .unwrap()
+            .feature_id;
+
+        let blocks = vec![0usize; sents.len()];
+        let baseline =
+            solve_convex_laplacian(&cfg, sents.len(), 1, &blocks, &bundle, &[]).unwrap();
+        let hop2 = solve_convex_laplacian(
+            &cfg,
+            sents.len(),
+            1,
+            &blocks,
+            &bundle,
+            &[(fid_liq, fid_yield, cfg.gamma.1)],
+        )
+        .unwrap();
+        let hop1 = solve_convex_laplacian(
+            &cfg,
+            sents.len(),
+            1,
+            &blocks,
+            &bundle,
+            &[(fid_liq, fid_yield, cfg.gamma.0)],
+        )
+        .unwrap();
+
+        // Without ontology edges, disconnected sentences 6 and 7 have identical scores;
+        // 1-hop (`0.25`) > 2-hop (`0.10`) > disconnected (`0.0`) lifts sentence 7 above sentence 6.
+        assert!((baseline.raw_sentence_scores[7] - baseline.raw_sentence_scores[6]).abs() < 1e-12);
+        assert!(hop2.raw_sentence_scores[7] > baseline.raw_sentence_scores[7]);
+        assert!(hop1.raw_sentence_scores[7] > hop2.raw_sentence_scores[7]);
+        assert!(hop1.raw_sentence_scores[7] > hop1.raw_sentence_scores[6]);
     }
 }

@@ -101,24 +101,28 @@ mod tests {
         let terms = vec![
             SparseTerm {
                 term: "beta".to_owned(),
+                matched_surface: "beta".to_owned(),
                 domain: SparseDomain::Lex,
                 index: 500,
                 weight_ppm: 120_000,
             },
             SparseTerm {
                 term: "alpha".to_owned(),
+                matched_surface: "alpha".to_owned(),
                 domain: SparseDomain::Lex,
                 index: 100,
                 weight_ppm: 90_000,
             },
             SparseTerm {
                 term: "collision_hi".to_owned(),
+                matched_surface: "collision_hi".to_owned(),
                 domain: SparseDomain::Lex,
                 index: 500,
                 weight_ppm: 250_000,
             },
             SparseTerm {
                 term: "collision_lo".to_owned(),
+                matched_surface: "collision_lo".to_owned(),
                 domain: SparseDomain::Cili,
                 index: 100,
                 weight_ppm: 40_000,

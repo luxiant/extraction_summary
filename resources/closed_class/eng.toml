@@ -1,0 +1,99 @@
+# English closed-class lexical inventory and discourse guard configuration.
+lang = "eng"
+
+stopwords = [
+    "a",
+    "about",
+    "after",
+    "also",
+    "an",
+    "and",
+    "are",
+    "as",
+    "at",
+    "be",
+    "been",
+    "between",
+    "both",
+    "but",
+    "by",
+    "during",
+    "for",
+    "from",
+    "had",
+    "has",
+    "have",
+    "in",
+    "into",
+    "is",
+    "it",
+    "its",
+    "more",
+    "near",
+    "of",
+    "on",
+    "or",
+    "over",
+    "such",
+    "than",
+    "that",
+    "the",
+    "their",
+    "these",
+    "this",
+    "those",
+    "through",
+    "to",
+    "under",
+    "was",
+    "were",
+    "which",
+    "while",
+    "with",
+]
+
+sentence_initial_demonstratives = [
+    "these",
+    "this",
+    "those",
+]
+
+anaphoric_starts = [
+    "such",
+    "that",
+    "these",
+    "this",
+    "those",
+]
+
+discourse_connectives = [
+    "conversely",
+    "instead",
+    "otherwise",
+]
+
+trimmable_connectives = [
+    "additionally",
+    "consequently",
+    "furthermore",
+    "however",
+    "in addition",
+    "meanwhile",
+    "moreover",
+    "nevertheless",
+    "therefore",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "he",
+    "her",
+    "his",
+    "it",
+    "its",
+    "she",
+    "their",
+    "them",
+    "they",
+]

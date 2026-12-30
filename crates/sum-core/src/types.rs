@@ -1,4 +1,5 @@
-//! Core input/output data contracts, ephemeral Track A IR, and isolated Track B projection.
+//! Core input/output data contracts, `MorphToken` contract, ephemeral Track A IR,
+//! and isolated Track B projection.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -16,6 +17,67 @@ pub struct ArticleInput {
     pub lang: String,
 }
 
+/// Functional grammatical category of an emitted [`MorphToken`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MorphRole {
+    /// Lexical content word or morpheme (noun, proper noun, verb, adjective, content adverb).
+    Content,
+    /// Grammatical function word, particle, postposition, determiner, pronoun, or clitic.
+    Function,
+    /// Punctuation or non-alphanumeric delimiter token.
+    Punctuation,
+    /// Numeric literal or numeral word.
+    Number,
+}
+
+/// Language-neutral morphological token emitted by `sum-lang` and consumed by `sum-core`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MorphToken {
+    /// Inclusive UTF-8 byte start offset within the owning NFC text (`byte_start < byte_end`).
+    pub byte_start: usize,
+    /// Exclusive UTF-8 byte end offset within the owning NFC text (`byte_end <= text.len()`).
+    pub byte_end: usize,
+    /// Verbatim NFC surface slice (`&text[byte_start..byte_end]`).
+    pub surface: String,
+    /// Lowercase normalized stem, lemma, or orthographic matching key.
+    pub canonical_key: String,
+    /// Coarse grammatical/functional category.
+    pub role: MorphRole,
+}
+
+impl MorphToken {
+    /// Verify UTF-8 boundary and verbatim surface alignment against `text`.
+    #[must_use]
+    pub fn is_valid_in(&self, text: &str) -> bool {
+        self.byte_start < self.byte_end
+            && self.byte_end <= text.len()
+            && text.is_char_boundary(self.byte_start)
+            && text.is_char_boundary(self.byte_end)
+            && text[self.byte_start..self.byte_end] == self.surface
+    }
+}
+
+/// Candidate maximal repeat carried inside Track A [`EphemeralDocIR`] for re-verification at [`crate::barrier::ProjectionBarrier`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CandidateMr {
+    /// Normalized canonical phrase key (`SparseTerm.term`).
+    pub canonical_phrase: String,
+    /// Constituent non-punctuation [`MorphToken::canonical_key`] sequence (empty in Type 0 fallback mode).
+    pub canonical_keys: Vec<String>,
+}
+
+impl CandidateMr {
+    /// Construct a phrase-only candidate maximal repeat (used in Type 0 fallback mode and tests).
+    #[must_use]
+    pub fn phrase_only(canonical_phrase: impl Into<String>) -> Self {
+        Self {
+            canonical_phrase: canonical_phrase.into(),
+            canonical_keys: Vec::new(),
+        }
+    }
+}
+
 /// Sentence representation stored exclusively inside Track A [`EphemeralDocIR`].
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct DocSentence {
@@ -23,7 +85,8 @@ pub struct DocSentence {
     pub block_id: usize,
     pub text: String,
     pub token_count: u32,
-    pub tokens: Vec<String>,
+    pub tokens: Vec<MorphToken>,
+    pub concept_ids: Vec<u64>,
 }
 
 /// Normalized title view shared safely across the projection barrier.
@@ -31,7 +94,9 @@ pub struct DocSentence {
 pub struct TitleView {
     pub text: String,
     pub token_count: u32,
-    pub tokens: Vec<String>,
+    pub tokens: Vec<MorphToken>,
+    #[serde(default)]
+    pub concept_ids: Vec<u64>,
     pub truncated: bool,
 }
 
@@ -42,7 +107,9 @@ pub struct SelectedSentenceView {
     pub block_id: usize,
     pub text: String,
     pub token_count: u32,
-    pub tokens: Vec<String>,
+    pub tokens: Vec<MorphToken>,
+    #[serde(default)]
+    pub concept_ids: Vec<u64>,
 }
 
 /// Classification of a verified span inside [`SummaryProjection`].
@@ -63,7 +130,7 @@ pub struct SummarySpan {
     pub sentence_index: Option<usize>,
     pub char_start: usize,
     pub char_end: usize,
-    /// Verified surface or canonical NFC slice strictly contained within `SummaryProjection`.
+    /// Verified canonical phrase key strictly corroborated within `SummaryProjection`.
     pub phrase: String,
 }
 
@@ -87,9 +154,9 @@ pub struct EphemeralDocIR {
     pub title_view: TitleView,
     pub sentences: Vec<DocSentence>,
     pub doc_isf_counts: BTreeMap<String, u32>,
-    /// Candidate maximal repeat canonical phrases discovered in Track A; only phrases verified
+    /// Candidate maximal repeat records discovered in Track A; only phrases verified
     /// inside `title_view` or selected `body_views` survive across [`crate::barrier::ProjectionBarrier`].
-    pub candidate_mr_phrases: Vec<String>,
+    pub candidate_mrs: Vec<CandidateMr>,
     pub exec_counters: ExecCounters,
 }
 
@@ -177,7 +244,10 @@ impl FromStr for SparseDomain {
 /// Individual summary-scoped sparse term prior to vector index merging.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SparseTerm {
+    /// Normalized canonical matching key hashed into `index`.
     pub term: String,
+    /// Earliest verbatim NFC surface slice inside `SummaryProjection` that generated `term`.
+    pub matched_surface: String,
     pub domain: SparseDomain,
     pub index: u32,
     pub weight_ppm: i64,

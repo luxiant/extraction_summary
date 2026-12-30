@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "description": "Self-contained deterministic 9-language news ontology fixture covering CILI (0..499_999_999), IndoWordNet (500_000_000..999_999_999), prunable abstract roots (depth < 3), polysemous WSD senses, and 1-2 hop hypernym/similarity relations.",
+  "concepts": [
+    {
+      "concept_id": 1,
+      "depth": 0,
+      "gloss": "entity - top universal ontology root (pruned at min_depth >= 1)",
+      "hypernyms": [],
+      "similar": [],
+      "lemmas": {
+        "eng": ["entity"],
+        "spa": ["entidad"],
+        "fra": ["entité"],
+        "deu": ["entität"]
+      }
+    },
+    {
+      "concept_id": 2,
+      "depth": 1,
+      "gloss": "abstraction - abstract entity hub (pruned at min_depth >= 2)",
+      "hypernyms": [1],
+      "similar": [],
+      "lemmas": {
+        "eng": ["abstraction"],
+        "spa": ["abstracción"],
+        "fra": ["abstraction"],
+        "deu": ["abstraktion"]
+      }
+    },
+    {
+      "concept_id": 3,
+      "depth": 1,
+      "gloss": "physical_entity - physical root hub (pruned at min_depth >= 2)",
+      "hypernyms": [1],
+      "similar": [],
+      "lemmas": {
+        "eng": ["physical entity"]
+      }
+    },
+    {
+      "concept_id": 10,
+      "depth": 2,
+      "gloss": "group - level-2 abstract group hub (pruned at min_depth >= 3)",
+      "hypernyms": [2],
+      "similar": [],
+      "lemmas": {
+        "eng": ["group"]
+      }
+    },
+    {
+      "concept_id": 11,
+      "depth": 2,
+      "gloss": "measure - level-2 abstract measure hub (pruned at min_depth >= 3)",
+      "hypernyms": [2],
+      "similar": [],
+      "lemmas": {
+        "eng": ["measure"]
+      }
+    },
+    {
+      "concept_id": 12,
+      "depth": 2,
+      "gloss": "process - level-2 abstract process hub (pruned at min_depth >= 3)",
+      "hypernyms": [2],
+      "similar": [],
+      "lemmas": {
+        "eng": ["process"]
+      }
+    },
+    {
+      "concept_id": 13,
+      "depth": 2,
+      "gloss": "object - level-2 physical object hub (pruned at min_depth >= 3)",
+      "hypernyms": [3],
+      "similar": [],
+      "lemmas": {
+        "eng": ["object"]
+      }
+    },
+    {
+      "concept_id": 100100,
+      "depth": 3,
+      "gloss": "institution / organization",
+      "hypernyms": [10],
+      "similar": [],
+      "lemmas": {
+        "ara": ["مؤسسة"],
+        "cmn": ["机构"],
+        "deu": ["institution", "organisation"],
+        "eng": ["institution", "organization"],
+        "fra": ["institution", "organisation"],
+        "hin": ["संस्थान", "संगठन"],
+        "jpn": ["機関", "組織"],
+        "rus": ["учреждение", "организация"],
+        "spa": ["institución", "organización"]
+      }
+    },
+    {
+      "concept_id": 100110,
+      "depth": 4,
+      "gloss": "financial_institution / lender (1-hop parent of financial bank 100120)",
+      "hypernyms": [100100],
+      "similar": [100130],
+      "lemmas": {
+        "ara": ["مصرف"],
+        "cmn": ["金融机构"],
+        "deu": ["finanzinstitut", "kreditinstitut"],
+        "eng": ["financial institution", "lender"],
+        "fra": ["établissement financier", "prêteur"],
+        "hin": ["वित्तीय संस्थान"],
+        "jpn": ["金融機関"],
+        "rus": ["кредитная организация"],
+        "spa": ["entidad financiera", "prestamista"]
+      }
+    },
+    {
+      "concept_id": 100120,
+      "depth": 5,
+      "gloss": "depository financial bank (polysemous with riverbank 200120 in eng/fra/deu)",
+      "hypernyms": [100110],
+      "similar": [],
+      "lemmas": {
+        "ara": ["بنك"],
+        "cmn": ["银行"],
+        "deu": ["bank"],
+        "eng": ["bank", "depository"],
+        "fra": ["banque"],
+        "hin": ["बैंक"],
+        "jpn": ["銀行"],
+        "rus": ["банк"],
+        "spa": ["banco"]
+      }
+    },
+    {
+      "concept_id": 100121,
+      "depth": 6,
+      "gloss": "central_bank / monetary authority (monosemous 1-hop child of financial bank 100120)",
+      "hypernyms": [100120],
+      "similar": [100131],
+      "lemmas": {
+        "ara": ["مركزي"],
+        "cmn": ["央行", "中央银行"],
+        "deu": ["zentralbank", "notenbank"],
+        "eng": ["central bank", "monetary"],
+        "fra": ["banque centrale", "monétaire"],
+        "hin": ["केंद्रीय बैंक", "मौद्रिक"],
+        "jpn": ["中央銀行", "中銀"],
+        "rus": ["центробанк", "монетарный"],
+        "spa": ["banco central", "monetario"]
+      }
+    },
+    {
+      "concept_id": 100130,
+      "depth": 3,
+      "gloss": "credit / liquidity / finance (monosemous 2-hop anchor for financial bank 100120 via 100110)",
+      "hypernyms": [11],
+      "similar": [100110],
+      "lemmas": {
+        "ara": ["ائتمان", "سيولة", "تمويل"],
+        "cmn": ["信贷", "流动性", "融资"],
+        "deu": ["kredit", "liquidität", "finanzierung"],
+        "eng": ["credit", "liquidity", "financing"],
+        "fra": ["crédit", "liquidité", "financement"],
+        "hin": ["ऋण", "तरलता", "वित्तपोषण"],
+        "jpn": ["信用", "流動性", "融資"],
+        "rus": ["кредит", "ликвидность", "финансирование"],
+        "spa": ["crédito", "liquidez", "financiación"]
+      }
+    },
+    {
+      "concept_id": 100131,
+      "depth": 4,
+      "gloss": "interest_rate / yield",
+      "hypernyms": [100130],
+      "similar": [100121],
+      "lemmas": {
+        "ara": ["فائدة", "عائد"],
+        "cmn": ["利率", "收益率"],
+        "deu": ["zinssatz", "zins", "rendite"],
+        "eng": ["interest", "yield"],
+        "fra": ["taux", "rendement"],
+        "hin": ["ब्याज", "प्रतिफल"],
+        "jpn": ["金利", "利回り"],
+        "rus": ["ставка", "доходность"],
+        "spa": ["tasa", "rendimiento"]
+      }
+    },
+    {
+      "concept_id": 100132,
+      "depth": 4,
+      "gloss": "inflation / price level",
+      "hypernyms": [100130],
+      "similar": [100131],
+      "lemmas": {
+        "ara": ["تضخم"],
+        "cmn": ["通胀", "通货膨胀"],
+        "deu": ["inflation", "teuerung"],
+        "eng": ["inflation"],
+        "fra": ["inflation"],
+        "hin": ["मुद्रास्फीति", "महंगाई"],
+        "jpn": ["インフレ", "物価"],
+        "rus": ["инфляция"],
+        "spa": ["inflación"]
+      }
+    },
+    {
+      "concept_id": 100140,
+      "depth": 4,
+      "gloss": "company / enterprise / corporation (unifies lexical synonyms across all 9 languages)",
+      "hypernyms": [100100],
+      "similar": [100310],
+      "lemmas": {
+        "ara": ["شركة"],
+        "cmn": ["企业", "公司"],
+        "deu": ["unternehmen", "firma", "konzern"],
+        "eng": ["company", "corporation", "enterprise", "firm"],
+        "fra": ["entreprise", "société", "compagnie"],
+        "hin": ["कंपनी", "उद्यम", "निगम"],
+        "jpn": ["企業", "会社"],
+        "rus": ["компания", "предприятие", "корпорация"],
+        "spa": ["empresa", "compañía", "corporación"]
+      }
+    },
+    {
+      "concept_id": 100150,
+      "depth": 4,
+      "gloss": "investment / capital expenditure",
+      "hypernyms": [100130],
+      "similar": [100140],
+      "lemmas": {
+        "ara": ["استثمار"],
+        "cmn": ["投资", "资本"],
+        "deu": ["investition", "kapital"],
+        "eng": ["investment", "invest", "capital"],
+        "fra": ["investissement", "investir", "capital"],
+        "hin": ["निवेश", "पूंजी"],
+        "jpn": ["投資", "資本"],
+        "rus": ["инвестиция", "капитал"],
+        "spa": ["inversión", "invertir", "capital"]
+      }
+    },
+    {
+      "concept_id": 100160,
+      "depth": 4,
+      "gloss": "export / trade shipment",
+      "hypernyms": [100130],
+      "similar": [100310],
+      "lemmas": {
+        "ara": ["تصدير", "صادرات"],
+        "cmn": ["出口", "货运"],
+        "deu": ["export", "ausfuhr", "lieferung"],
+        "eng": ["export", "shipment"],
+        "fra": ["exportation", "expédition"],
+        "hin": ["निर्यात", "ढुलाई"],
+        "jpn": ["輸出", "出荷"],
+        "rus": ["экспорт", "поставка"],
+        "spa": ["exportación", "exportar", "envío"]
+      }
+    },
+    {
+      "concept_id": 100200,
+      "depth": 3,
+      "gloss": "magnitude_change",
+      "hypernyms": [12],
+      "similar": [],
+      "lemmas": {
+        "deu": ["veränderung"],
+        "eng": ["variation", "shift"],
+        "fra": ["variation"],
+        "spa": ["variación"]
+      }
+    },
+    {
+      "concept_id": 100210,
+      "depth": 4,
+      "gloss": "rise / surge / increase / grow (cross-surface synonym unification target)",
+      "hypernyms": [100200],
+      "similar": [100160],
+      "lemmas": {
+        "ara": ["ارتفاع", "نمو", "زيادة"],
+        "cmn": ["增长", "上升", "激增"],
+        "deu": ["anstieg", "steigen", "wachsen", "erhöhen"],
+        "eng": ["rise", "surge", "increase", "grow", "expand"],
+        "fra": ["hausse", "augmenter", "bondir", "croissance"],
+        "hin": ["वृद्धि", "बढ़ना", "विस्तार"],
+        "jpn": ["増加", "上昇", "急増", "拡大"],
+        "rus": ["рост", "вырасти", "увеличиться"],
+        "spa": ["aumento", "subir", "aumentar", "crecer"]
+      }
+    },
+    {
+      "concept_id": 100220,
+      "depth": 4,
+      "gloss": "decline / drop / fall / reduction",
+      "hypernyms": [100200],
+      "similar": [],
+      "lemmas": {
+        "ara": ["انخفاض", "تراجع"],
+        "cmn": ["下降", "减少"],
+        "deu": ["rückgang", "sinken", "fallen"],
+        "eng": ["decline", "drop", "fall", "reduce"],
+        "fra": ["baisse", "réduire"],
+        "hin": ["गिरावट", "कमी"],
+        "jpn": ["減少", "下落", "低下"],
+        "rus": ["снижение", "упасть", "снизиться"],
+        "spa": ["caída", "reducir", "caer"]
+      }
+    },
+    {
+      "concept_id": 100300,
+      "depth": 3,
+      "gloss": "industrial_facility",
+      "hypernyms": [13],
+      "similar": [],
+      "lemmas": {
+        "ara": ["منشأة"],
+        "cmn": ["设施"],
+        "deu": ["anlage"],
+        "eng": ["facility"],
+        "fra": ["installation"],
+        "hin": ["संयंत्र"],
+        "jpn": ["施設"],
+        "rus": ["объект"],
+        "spa": ["instalación"]
+      }
+    },
+    {
+      "concept_id": 100310,
+      "depth": 4,
+      "gloss": "factory / manufacturing plant",
+      "hypernyms": [100300],
+      "similar": [100140, 100160],
+      "lemmas": {
+        "ara": ["مصنع"],
+        "cmn": ["工厂", "制造业"],
+        "deu": ["fabrik", "werk"],
+        "eng": ["factory", "plant", "manufacture"],
+        "fra": ["usine"],
+        "hin": ["कारखाना", "विनिर्माण"],
+        "jpn": ["工場", "製造"],
+        "rus": ["завод", "фабрика", "производство"],
+        "spa": ["fábrica", "planta"]
+      }
+    },
+    {
+      "concept_id": 200100,
+      "depth": 3,
+      "gloss": "geological_landform (disjoint from finance after depth < 3 pruning)",
+      "hypernyms": [13],
+      "similar": [],
+      "lemmas": {
+        "ara": ["تضاريس"],
+        "cmn": ["地形"],
+        "deu": ["gelände"],
+        "eng": ["landform", "terrain"],
+        "fra": ["terrain"],
+        "hin": ["भूभाग"],
+        "jpn": ["地形"],
+        "rus": ["рельеф"],
+        "spa": ["terreno"]
+      }
+    },
+    {
+      "concept_id": 200110,
+      "depth": 4,
+      "gloss": "embankment / shore / levee (monosemous 1-hop parent of riverbank 200120)",
+      "hypernyms": [200100],
+      "similar": [200130],
+      "lemmas": {
+        "ara": ["ضفة", "سد"],
+        "cmn": ["堤岸", "防洪堤"],
+        "deu": ["ufer", "deich"],
+        "eng": ["shore", "embankment", "levee"],
+        "fra": ["rive", "digue"],
+        "hin": ["तटबंध"],
+        "jpn": ["堤防", "護岸"],
+        "rus": ["берег", "дамба"],
+        "spa": ["orilla", "dique"]
+      }
+    },
+    {
+      "concept_id": 200120,
+      "depth": 5,
+      "gloss": "riverbank / sloping bank beside a watercourse (polysemous 'bank' sense)",
+      "hypernyms": [200110],
+      "similar": [],
+      "lemmas": {
+        "ara": ["ضفة النهر"],
+        "cmn": ["河岸"],
+        "deu": ["bank", "flussufer"],
+        "eng": ["bank", "riverbank"],
+        "fra": ["banque", "berge"],
+        "hin": ["किनारा"],
+        "jpn": ["川岸"],
+        "rus": ["побережье"],
+        "spa": ["ribera"]
+      }
+    },
+    {
+      "concept_id": 200130,
+      "depth": 4,
+      "gloss": "river / flood / watershed / erosion (monosemous 2-hop anchor for riverbank 200120 via 200110)",
+      "hypernyms": [200100],
+      "similar": [200110],
+      "lemmas": {
+        "ara": ["نهر", "فيضان"],
+        "cmn": ["河流", "洪水", "流域"],
+        "deu": ["fluss", "hochwasser"],
+        "eng": ["river", "flood", "watershed", "erosion"],
+        "fra": ["fleuve", "rivière", "inondation"],
+        "hin": ["नदी", "बाढ़"],
+        "jpn": ["河川", "洪水", "流域"],
+        "rus": ["река", "паводок"],
+        "spa": ["río", "inundación"]
+      }
+    },
+    {
+      "concept_id": 300998,
+      "depth": 3,
+      "gloss": "astronomy / telescope (sentinel concept for dropped-sentence barrier isolation test)",
+      "hypernyms": [13],
+      "similar": [300999],
+      "lemmas": {
+        "ara": ["تلسكوب"],
+        "cmn": ["望远镜"],
+        "deu": ["teleskop"],
+        "eng": ["telescope", "astronomy"],
+        "fra": ["télescope"],
+        "hin": ["दूरबीन"],
+        "jpn": ["望遠鏡"],
+        "rus": ["телескоп"],
+        "spa": ["telescopio"]
+      }
+    },
+    {
+      "concept_id": 300999,
+      "depth": 4,
+      "gloss": "nebula / observatory (sentinel concept for dropped-sentence barrier isolation test)",
+      "hypernyms": [300998],
+      "similar": [],
+      "lemmas": {
+        "ara": ["سديم"],
+        "cmn": ["星云"],
+        "deu": ["sternwarte"],
+        "eng": ["nebula", "observatory"],
+        "fra": ["nébuleuse"],
+        "hin": ["नीहारिका"],
+        "jpn": ["星雲"],
+        "rus": ["туманность"],
+        "spa": ["nebulosa"]
+      }
+    },
+    {
+      "concept_id": 500025101,
+      "depth": 3,
+      "gloss": "IndoWordNet Indic-specific agricultural season / crop insurance concept (500_000_000+ band)",
+      "hypernyms": [],
+      "similar": [100130, 500025102],
+      "lemmas": {
+        "hin": ["खरीफ", "फसल"]
+      }
+    },
+    {
+      "concept_id": 500025102,
+      "depth": 4,
+      "gloss": "IndoWordNet Indic-specific mandi / agricultural procurement market (500_000_000+ band)",
+      "hypernyms": [500025101],
+      "similar": [100160],
+      "lemmas": {
+        "hin": ["मंडी", "खरीद"]
+      }
+    },
+    {
+      "concept_id": 500025103,
+      "depth": 4,
+      "gloss": "IndoWordNet Indic-specific industrial corridor / infrastructure project (500_000_000+ band)",
+      "hypernyms": [],
+      "similar": [100310, 100150],
+      "lemmas": {
+        "hin": ["गलियारा", "परियोजना"]
+      }
+    }
+  ]
+}

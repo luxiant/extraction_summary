@@ -34,6 +34,7 @@ fn output_to_pydict<'py>(py: Python<'py>, out: &SummarizeOutput) -> PyResult<Bou
     for t in &out.track_b.sparse_terms {
         let td = PyDict::new(py);
         td.set_item("term", &t.term)?;
+        td.set_item("matched_surface", &t.matched_surface)?;
         td.set_item("domain", t.domain.as_str())?;
         td.set_item("index", t.index)?;
         td.set_item("weight_ppm", t.weight_ppm)?;
@@ -140,18 +141,23 @@ impl NewsSummarizer {
     /// Construct a `NewsSummarizer`.
     ///
     /// When `tokenizer_path` is `None`, falls back to the deterministic `WhitespaceMockOracle`
-    /// for offline smoke verification.
+    /// for offline smoke verification. When `concept_index_path` is `None`, runs without static
+    /// concept disambiguation (`omw_db_sha256 = "none"`, `concept_ids = []`).
     #[new]
-    #[pyo3(signature = (config_path=None, tokenizer_path=None, resource_dir=None))]
+    #[pyo3(signature = (config_path=None, tokenizer_path=None, resource_dir=None, concept_index_path=None, thesaurus_path=None))]
     pub fn new(
         config_path: Option<&str>,
         tokenizer_path: Option<&str>,
         resource_dir: Option<&str>,
+        concept_index_path: Option<&str>,
+        thesaurus_path: Option<&str>,
     ) -> PyResult<Self> {
-        let inner = Phase1Pipeline::new(
+        let inner = Phase1Pipeline::with_concepts(
             config_path.map(Path::new),
             tokenizer_path.map(Path::new),
             resource_dir.map(Path::new),
+            concept_index_path.map(Path::new),
+            thesaurus_path.map(Path::new),
         )
         .map_err(|err| PyValueError::new_err(err.to_string()))?;
         Ok(Self { inner })

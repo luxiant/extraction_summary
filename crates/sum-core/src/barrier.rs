@@ -1,13 +1,13 @@
 //! Compile-time ownership barrier isolating Track B from unselected Track A document data.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 
 use unicode_normalization::UnicodeNormalization;
 
 use crate::types::{
-    DocSentence, EphemeralDocIR, SelectedSentenceView, SummaryProjection, SummarySpan,
-    SummarySpanKind,
+    DocSentence, EphemeralDocIR, MorphRole, MorphToken, SelectedSentenceView, SummaryProjection,
+    SummarySpan, SummarySpanKind,
 };
 
 /// Crate-private seal preventing construction of [`SummaryProjection`] outside [`ProjectionBarrier`].
@@ -52,6 +52,10 @@ fn cjk_char(ch: char) -> bool {
             | 0xF900..=0xFAFF
             | 0x20000..=0x2EBFF
     )
+}
+
+pub(crate) fn morph_gap_is_clean(gap: &str) -> bool {
+    gap.chars().all(|c| c.is_whitespace() || c == '-')
 }
 
 /// Find all character-offset spans `(char_start, char_end)` of `needle_lower` inside `haystack_text`,
@@ -104,13 +108,76 @@ fn verify_mr_occurrences_in_text(haystack_text: &str, needle_lower: &str) -> Vec
     results
 }
 
+/// Find all character-offset spans `(char_start, char_end)` matching `canonical_keys` across
+/// contiguous non-punctuation [`MorphToken`] runs inside `text`.
+fn verify_mr_occurrences_in_tokens(
+    text: &str,
+    tokens: &[MorphToken],
+    canonical_keys: &[String],
+) -> Vec<(usize, usize)> {
+    let m = canonical_keys.len();
+    if m == 0 || text.is_empty() || tokens.is_empty() {
+        return Vec::new();
+    }
+
+    let non_punct: Vec<&MorphToken> = tokens
+        .iter()
+        .filter(|t| {
+            t.role != MorphRole::Punctuation && !t.canonical_key.is_empty() && t.is_valid_in(text)
+        })
+        .collect();
+    if non_punct.len() < m {
+        return Vec::new();
+    }
+
+    let mut results = Vec::new();
+    for start in 0..=(non_punct.len() - m) {
+        let win = &non_punct[start..start + m];
+        let keys_match = win
+            .iter()
+            .zip(canonical_keys.iter())
+            .all(|(tok, key)| tok.canonical_key == *key);
+        if !keys_match {
+            continue;
+        }
+        let gaps_clean = (0..(m - 1)).all(|k| {
+            let prev_end = win[k].byte_end;
+            let next_start = win[k + 1].byte_start;
+            prev_end <= next_start && morph_gap_is_clean(&text[prev_end..next_start])
+        });
+        if !gaps_clean {
+            continue;
+        }
+
+        let b_start = win[0].byte_start;
+        let b_end = win[m - 1].byte_end;
+        let c_start = text[..b_start].chars().count();
+        let c_end = c_start + text[b_start..b_end].chars().count();
+        results.push((c_start, c_end));
+    }
+    results
+}
+
+fn verify_mr_in_view(
+    text: &str,
+    tokens: &[MorphToken],
+    canonical_phrase: &str,
+    canonical_keys: &[String],
+) -> Vec<(usize, usize)> {
+    if !tokens.is_empty() && !canonical_keys.is_empty() {
+        verify_mr_occurrences_in_tokens(text, tokens, canonical_keys)
+    } else {
+        verify_mr_occurrences_in_text(text, canonical_phrase)
+    }
+}
+
 /// Ownership-consuming barrier that destroys [`EphemeralDocIR`] and emits [`SummaryProjection`].
 pub struct ProjectionBarrier;
 
 impl ProjectionBarrier {
-    /// Consume `doc_ir` by value, discard all unselected sentences and document-wide statistics,
-    /// re-verify candidate maximal repeat spans strictly inside `title_view` and selected
-    /// `body_views`, and return an isolated [`SummaryProjection`].
+    /// Consume `doc_ir` by value, discard all unselected sentences (including their [`MorphToken`]s)
+    /// and document-wide statistics, re-verify candidate maximal repeat spans strictly inside
+    /// `title_view` and selected `body_views`, and return an isolated [`SummaryProjection`].
     pub fn project(
         doc_ir: EphemeralDocIR,
         selected_indices: &[usize],
@@ -132,7 +199,7 @@ impl ProjectionBarrier {
             title_view,
             sentences,
             doc_isf_counts,
-            candidate_mr_phrases,
+            candidate_mrs,
             mut exec_counters,
         } = doc_ir;
 
@@ -152,6 +219,7 @@ impl ProjectionBarrier {
                     text,
                     token_count,
                     tokens,
+                    concept_ids,
                 } = sentence;
                 if !body_views.is_empty() {
                     char_cursor += joiner_char_len;
@@ -171,21 +239,39 @@ impl ProjectionBarrier {
                     text,
                     token_count,
                     tokens,
+                    concept_ids,
                 });
                 summary_spans.push(span);
             }
+            // Unselected `sentence` (along with its `tokens` and `concept_ids`) drops immediately at scope exit.
         }
 
-        // Re-verify candidate maximal repeat phrases exclusively against title_view and body_views.
-        let mut dedup_mrs = BTreeSet::new();
-        for raw_mr in candidate_mr_phrases {
-            let norm_mr: String = raw_mr.trim().to_lowercase().nfc().collect();
-            if !norm_mr.is_empty() {
-                dedup_mrs.insert(norm_mr);
+        // Re-verify candidate maximal repeats exclusively against title_view and selected body_views.
+        let mut dedup_mrs: BTreeMap<String, Vec<String>> = BTreeMap::new();
+        for cand in candidate_mrs {
+            let norm_mr: String = cand.canonical_phrase.trim().nfc().collect();
+            if norm_mr.is_empty() {
+                continue;
             }
+            let key_mr = if cand.canonical_keys.is_empty() {
+                norm_mr.to_lowercase().nfc().collect()
+            } else {
+                norm_mr
+            };
+            dedup_mrs
+                .entry(key_mr)
+                .and_modify(|existing| {
+                    if existing.is_empty() && !cand.canonical_keys.is_empty() {
+                        *existing = cand.canonical_keys.clone();
+                    }
+                })
+                .or_insert(cand.canonical_keys);
         }
-        for mr_phrase in dedup_mrs {
-            for (cs, ce) in verify_mr_occurrences_in_text(&title_view.text, &mr_phrase) {
+
+        for (mr_phrase, mr_keys) in dedup_mrs {
+            for (cs, ce) in
+                verify_mr_in_view(&title_view.text, &title_view.tokens, &mr_phrase, &mr_keys)
+            {
                 summary_spans.push(SummarySpan {
                     kind: SummarySpanKind::MaximalRepeat,
                     sentence_index: None,
@@ -195,7 +281,7 @@ impl ProjectionBarrier {
                 });
             }
             for view in &body_views {
-                for (cs, ce) in verify_mr_occurrences_in_text(&view.text, &mr_phrase) {
+                for (cs, ce) in verify_mr_in_view(&view.text, &view.tokens, &mr_phrase, &mr_keys) {
                     summary_spans.push(SummarySpan {
                         kind: SummarySpanKind::MaximalRepeat,
                         sentence_index: Some(view.sentence_index),
@@ -224,59 +310,92 @@ mod tests {
     use std::collections::BTreeMap;
 
     use super::*;
-    use crate::types::{ExecCounters, TitleView};
+    use crate::types::{CandidateMr, ExecCounters, TitleView};
+
+    fn tok(text: &str, start: usize, end: usize, key: &str) -> MorphToken {
+        MorphToken {
+            byte_start: start,
+            byte_end: end,
+            surface: text[start..end].to_owned(),
+            canonical_key: key.to_owned(),
+            role: MorphRole::Content,
+        }
+    }
 
     fn sample_doc_ir() -> EphemeralDocIR {
         let mut doc_isf_counts = BTreeMap::new();
         doc_isf_counts.insert("secret_dropped_term".to_owned(), 3);
         doc_isf_counts.insert("kept_term".to_owned(), 1);
 
+        let t_text = "Headline kept sentence";
+        let s0_text = "First kept sentence.";
+        let s1_text = "Dropped middle sentence with secret dropped phrase.";
+        let s2_text = "Third kept sentence.";
+
         EphemeralDocIR {
             title_view: TitleView {
-                text: "Headline kept sentence".to_owned(),
+                text: t_text.to_owned(),
                 token_count: 3,
                 tokens: vec![
-                    "headline".to_owned(),
-                    "kept".to_owned(),
-                    "sentence".to_owned(),
+                    tok(t_text, 0, 8, "headline"),
+                    tok(t_text, 9, 13, "keep"),
+                    tok(t_text, 14, 22, "sentence"),
                 ],
+                concept_ids: vec![100_100],
                 truncated: false,
             },
             sentences: vec![
                 DocSentence {
                     sentence_index: 0,
                     block_id: 0,
-                    text: "First kept sentence.".to_owned(),
+                    text: s0_text.to_owned(),
                     token_count: 3,
                     tokens: vec![
-                        "first".to_owned(),
-                        "kept".to_owned(),
-                        "sentence".to_owned(),
+                        tok(s0_text, 0, 5, "first"),
+                        tok(s0_text, 6, 10, "keep"),
+                        tok(s0_text, 11, 19, "sentence"),
                     ],
+                    concept_ids: vec![100_120],
                 },
                 DocSentence {
                     sentence_index: 1,
                     block_id: 0,
-                    text: "Dropped middle sentence with secret dropped phrase.".to_owned(),
+                    text: s1_text.to_owned(),
                     token_count: 7,
-                    tokens: vec!["secret".to_owned(), "dropped".to_owned()],
+                    tokens: vec![
+                        tok(s1_text, 29, 35, "secret"),
+                        tok(s1_text, 36, 43, "drop"),
+                        tok(s1_text, 44, 50, "phrase"),
+                    ],
+                    concept_ids: vec![300_999],
                 },
                 DocSentence {
                     sentence_index: 2,
                     block_id: 1,
-                    text: "Third kept sentence.".to_owned(),
+                    text: s2_text.to_owned(),
                     token_count: 3,
                     tokens: vec![
-                        "third".to_owned(),
-                        "kept".to_owned(),
-                        "sentence".to_owned(),
+                        tok(s2_text, 0, 5, "third"),
+                        tok(s2_text, 6, 10, "keep"),
+                        tok(s2_text, 11, 19, "sentence"),
                     ],
+                    concept_ids: vec![100_140],
                 },
             ],
             doc_isf_counts,
-            candidate_mr_phrases: vec![
-                "kept sentence".to_owned(),
-                "secret dropped phrase".to_owned(),
+            candidate_mrs: vec![
+                CandidateMr {
+                    canonical_phrase: "keep sentence".to_owned(),
+                    canonical_keys: vec!["keep".to_owned(), "sentence".to_owned()],
+                },
+                CandidateMr {
+                    canonical_phrase: "secret drop phrase".to_owned(),
+                    canonical_keys: vec![
+                        "secret".to_owned(),
+                        "drop".to_owned(),
+                        "phrase".to_owned(),
+                    ],
+                },
             ],
             exec_counters: ExecCounters {
                 input_sentence_count: 3,
@@ -293,7 +412,7 @@ mod tests {
     }
 
     #[test]
-    fn barrier_discards_unselected_sentences_and_unverified_mrs() {
+    fn barrier_discards_unselected_sentences_tokens_and_unverified_mrs() {
         let ir = sample_doc_ir();
         let proj = ProjectionBarrier::project(ir, &[2, 0, 2], " ").expect("projection must pass");
 
@@ -301,6 +420,18 @@ mod tests {
         assert_eq!(proj.body_views[0].sentence_index, 0);
         assert_eq!(proj.body_views[1].sentence_index, 2);
         assert_eq!(proj.exec_counters.selected_sentence_count, 2);
+
+        // Verify dropped sentence tokens and concepts never survive in SummaryProjection.
+        assert!(proj
+            .body_views
+            .iter()
+            .flat_map(|v| v.tokens.iter())
+            .all(|t| t.canonical_key != "secret" && t.canonical_key != "drop"));
+        assert!(proj
+            .body_views
+            .iter()
+            .flat_map(|v| v.concept_ids.iter())
+            .all(|&cid| cid != 300_999));
 
         let joined = proj.joined_summary_text(" ");
         assert_eq!(joined, "First kept sentence. Third kept sentence.");
@@ -323,7 +454,7 @@ mod tests {
             .filter(|s| s.kind == SummarySpanKind::MaximalRepeat)
             .collect();
         assert_eq!(mr_spans.len(), 3);
-        assert!(mr_spans.iter().all(|s| s.phrase == "kept sentence"));
+        assert!(mr_spans.iter().all(|s| s.phrase == "keep sentence"));
     }
 
     #[test]

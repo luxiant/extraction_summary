@@ -223,15 +223,22 @@ def assert_output_invariants(
     assert track_b["sparse_terms"][0]["weight_ppm"] == 1_000_000
 
     # SummaryScoped positive & negative inclusion checks.
-    scoped_surface = unicodedata.normalize(
+    scoped_nfc = unicodedata.normalize(
         "NFC", f"{fixture['title']}\n{track_a['summary_text']}"
     )
-    scoped_lower = unicodedata.normalize("NFC", scoped_surface.lower())
 
     for term_entry in track_b["sparse_terms"]:
         term = term_entry["term"]
-        assert term in scoped_lower, (
-            f"[{fid}] sparse term {term!r} not found in SummaryScoped lower text"
+        matched_surface = term_entry["matched_surface"]
+        assert isinstance(term, str) and len(term.strip()) > 0, (
+            f"[{fid}] sparse term must be non-empty: {term_entry!r}"
+        )
+        assert isinstance(matched_surface, str) and len(matched_surface.strip()) > 0, (
+            f"[{fid}] sparse matched_surface must be non-empty: {term_entry!r}"
+        )
+        assert matched_surface in scoped_nfc, (
+            f"[{fid}] sparse matched_surface {matched_surface!r} (term {term!r}) "
+            "not found in SummaryScoped NFC text"
         )
         assert term_entry["index"] == encode_query_term(term, term_entry["domain"])
 
@@ -240,7 +247,7 @@ def assert_output_invariants(
         vals = slots[slot_key]
         assert vals == sorted(vals), f"[{fid}] {slot_key} not lexicographically sorted: {vals}"
         for v in vals:
-            assert v in scoped_surface, (
+            assert v in scoped_nfc, (
                 f"[{fid}] {slot_key} entry {v!r} not in SummaryScoped surface text"
             )
 
@@ -294,7 +301,10 @@ def assert_output_invariants(
     if sentinel:
         assert sentinel in fixture["body"]
         assert sentinel not in track_a["summary_text"]
-        assert all(sentinel not in t["term"] for t in track_b["sparse_terms"])
+        assert all(
+            sentinel not in t["term"] and sentinel not in t["matched_surface"].lower()
+            for t in track_b["sparse_terms"]
+        )
 
 
 def run_suite_with_summarizer(

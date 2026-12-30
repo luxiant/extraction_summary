@@ -1,0 +1,34 @@
+# Sample domain thesaurus overlay (`concept_id >= 1_000_000_000`, D-29 Band 3).
+# Used for both offline `--thesaurus-toml` compilation and runtime `ThesaurusOverlay` loading.
+
+[[concepts]]
+concept_id = 1000000101
+label = "semiconductor_foundry_capacity"
+related_concepts = [100310, 100140, 1000000102]
+
+[concepts.lemmas]
+ara = ["أشباه الموصلات"]
+cmn = ["晶圆厂", "代工厂", "半导体"]
+deu = ["halbleiterwerk", "halbleiter"]
+eng = ["foundry", "chipmaker", "semiconductor"]
+fra = ["semi-conducteur", "fonderie"]
+hin = ["सेमीकंडक्टर"]
+jpn = ["ファウンドリ", "半導体"]
+rus = ["полупроводник", "чипмейкер"]
+spa = ["semiconductor", "fundición"]
+
+[[concepts]]
+concept_id = 1000000102
+label = "lithography_wafer_fabrication"
+related_concepts = [1000000101, 100150, 100160]
+
+[concepts.lemmas]
+ara = ["رقائق"]
+cmn = ["光刻", "晶圆"]
+deu = ["lithografie", "wafer"]
+eng = ["lithography", "wafer"]
+fra = ["lithographie", "plaquette"]
+hin = ["वेफर"]
+jpn = ["露光", "ウエハー"]
+rus = ["литография", "пластина"]
+spa = ["litografía", "oblea"]

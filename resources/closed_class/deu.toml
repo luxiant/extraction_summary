@@ -1,4 +1,4 @@
-# Minimal German closed-class configuration for Phase 1 regression testing.
+# German closed-class lexical inventory and discourse guard configuration.
 lang = "deu"
 
 stopwords = [
@@ -9,28 +9,41 @@ stopwords = [
     "auf",
     "aus",
     "bei",
+    "beim",
     "das",
+    "dass",
     "dem",
     "den",
     "der",
     "des",
     "die",
+    "durch",
     "ein",
     "eine",
     "einem",
+    "einen",
     "einer",
+    "eines",
     "für",
+    "hat",
+    "haben",
     "im",
     "in",
     "ist",
     "mit",
     "nach",
+    "oder",
+    "sind",
     "sowie",
     "über",
     "um",
     "und",
+    "vom",
     "von",
     "vor",
+    "war",
+    "waren",
+    "wird",
     "wurde",
     "wurden",
     "zu",
@@ -38,7 +51,7 @@ stopwords = [
     "zur",
 ]
 
-anaphoric_starts = [
+sentence_initial_demonstratives = [
     "diese",
     "diesem",
     "diesen",
@@ -46,14 +59,29 @@ anaphoric_starts = [
     "dieses",
 ]
 
+anaphoric_starts = [
+    "derartige",
+    "diese",
+    "diesem",
+    "diesen",
+    "dieser",
+    "dieses",
+    "jene",
+    "solche",
+]
+
 discourse_connectives = [
     "andernfalls",
+    "hingegen",
     "stattdessen",
 ]
 
 trimmable_connectives = [
+    "allerdings",
     "außerdem",
     "darüber hinaus",
+    "dennoch",
+    "ferner",
     "jedoch",
     "zudem",
 ]
@@ -63,6 +91,7 @@ pro_drop_subject_markers = []
 pronouns = [
     "er",
     "es",
+    "ihnen",
     "ihr",
     "ihre",
     "sie",

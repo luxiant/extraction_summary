@@ -163,21 +163,28 @@ def verify_phase0_fixtures(repo_root: Path) -> None:
                     )
 
             # SummaryScoped inclusion checks (positive and negative).
-            scoped_surface = unicodedata.normalize(
+            scoped_nfc = unicodedata.normalize(
                 "NFC", f"{fixture['title']}\n{track_a['summary_text']}"
             )
-            scoped_lower = unicodedata.normalize("NFC", scoped_surface.lower())
 
             for term_entry in track_b["sparse_terms"]:
                 term = term_entry["term"]
-                assert term in scoped_lower, (
-                    f"[{fid}] Track B term {term!r} leaked outside SummaryScoped projection"
+                matched_surface = term_entry["matched_surface"]
+                assert isinstance(term, str) and len(term.strip()) > 0, (
+                    f"[{fid}] Track B term must be non-empty: {term_entry!r}"
+                )
+                assert isinstance(matched_surface, str) and len(matched_surface.strip()) > 0, (
+                    f"[{fid}] Track B matched_surface must be non-empty: {term_entry!r}"
+                )
+                assert matched_surface in scoped_nfc, (
+                    f"[{fid}] Track B matched_surface {matched_surface!r} (term {term!r}) "
+                    "leaked outside SummaryScoped NFC projection"
                 )
                 assert term_entry["index"] == encode_query_term(term, term_entry["domain"])
 
             for slot_key in ("quantities", "explicit_dates", "entity_anchors"):
                 for slot_val in track_b["filter_slots"][slot_key]:
-                    assert slot_val in scoped_surface, (
+                    assert slot_val in scoped_nfc, (
                         f"[{fid}] filter_slot {slot_key} value {slot_val!r} "
                         "not present in SummaryScoped surface text"
                     )
@@ -189,7 +196,9 @@ def verify_phase0_fixtures(repo_root: Path) -> None:
                     f"[{fid}] tail sentinel should have been excluded by token budget"
                 )
                 leaked_terms = [
-                    t["term"] for t in track_b["sparse_terms"] if sentinel in t["term"]
+                    t["term"]
+                    for t in track_b["sparse_terms"]
+                    if sentinel in t["term"] or sentinel in t["matched_surface"].lower()
                 ]
                 assert not leaked_terms, (
                     f"[{fid}] dropped tail sentinel leaked across ProjectionBarrier: {leaked_terms}"

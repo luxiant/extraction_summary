@@ -1,0 +1,81 @@
+# Mandarin Chinese (Simplified, shared by `cmn` and `zho`) closed-class and discourse guard configuration.
+lang = "cmn"
+
+stopwords = [
+    "与",
+    "为",
+    "之",
+    "了",
+    "于",
+    "亦",
+    "从",
+    "以",
+    "以及",
+    "但",
+    "其",
+    "其中",
+    "及",
+    "在",
+    "和",
+    "对",
+    "对于",
+    "将",
+    "并",
+    "或",
+    "把",
+    "是",
+    "有",
+    "着",
+    "的",
+    "等",
+    "而",
+    "被",
+    "通过",
+]
+
+sentence_initial_demonstratives = [
+    "上述",
+    "该",
+    "这一",
+    "这些",
+    "这项",
+]
+
+anaphoric_starts = [
+    "上述",
+    "其",
+    "据此",
+    "此举",
+    "该",
+    "这一",
+    "这些",
+    "这项",
+]
+
+discourse_connectives = [
+    "否则",
+    "反之",
+    "相反",
+]
+
+trimmable_connectives = [
+    "与此同时",
+    "不过",
+    "另外",
+    "同时",
+    "因此",
+    "此外",
+    "然而",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "他",
+    "他们",
+    "它",
+    "它们",
+    "她",
+    "她们",
+    "其",
+]

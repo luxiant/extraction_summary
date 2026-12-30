@@ -9,6 +9,7 @@ license.workspace = true
 workspace = true
 
 [dependencies]
+morpheme_segmentation = { workspace = true }
 serde = { workspace = true }
 sha2 = { workspace = true }
 sum-core = { path = "../sum-core" }

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "core_eng_news",
+    "lang": "eng",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "eng",
+    "expected_resolved_plugin": "morpheme-seg:en",
+    "expected_routed_type": "Type1Inflected",
+    "dropped_tail_sentinel": "zxqvphase2engdropped",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "However, European Central Bank",
+    "expect_closure_pair": [
+      "European Central Bank policymakers in Frankfurt approved $52B in grid modernization bonds during 2026-Q1 to lower industrial transmission tariffs by 3.8%.",
+      "This bond program accelerated high-voltage substation upgrades across Frankfurt semiconductor manufacturing parks."
+    ],
+    "forbidden_sparse_terms": ["the", "and", "of", "in", "with"],
+    "title": "European Central Bank Frankfurt Grid Modernization Bond Program 2026",
+    "body": "Local amateur botanists cataloged wildflowers along quiet countryside footpaths during mild spring mornings in rural valleys. Retired landscape painters sketched mossy stone footbridges, willow branches, and tranquil meadow streams on linen canvases throughout lazy Sunday afternoons. However, European Central Bank policymakers in Frankfurt approved $52B in grid modernization bonds during 2026-Q1 to lower industrial transmission tariffs by 3.8%. This bond program accelerated high-voltage substation upgrades across Frankfurt semiconductor manufacturing parks.\n\nRegional treasury coordinators at the European Central Bank confirmed that cross-border electricity interconnectors linking North Sea offshore wind farms with alpine pumped-storage reservoirs entered commercial service ahead of schedule in 2026. Export order books for Frankfurt precision transformers, railway traction converters, and semiconductor metrology instruments expanded by 19% across northern industrial corridors. Independent fiscal auditors reported that standardized customs digitization trimmed container dwell times by 16% at major maritime terminals in Rotterdam and Hamburg.\n\nPublic procurement agencies in Frankfurt introduced binding lifecycle durability benchmarks for structural steel, high-voltage switchgear, and grid modernization transformer tenders starting on 2026-07-01. Technical universities expanded semiconductor power electronics apprenticeship enrollments by 14% in partnership with regional equipment foundries. Inland barge freight volumes along the Rhine recovered completely after channel dredging restored standard navigation draft clearances for heavy transformer shipments. Commercial banks maintained $18B in working-capital credit lines for mid-sized industrial grid modernization exporters throughout the second half of 2026. Long-term renewable power purchase agreements locked in predictable baseload electricity rates for metallurgical and semiconductor producers through 2030. Late archival appendix marker zxqvphase2engdropped sits beyond the summary token ceiling at the end of this dispatch."
+  },
+  {
+    "id": "core_cmn_news",
+    "lang": "cmn",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "cmn",
+    "expected_resolved_plugin": "morpheme-seg:zh",
+    "expected_routed_type": "Type2CjkLattice",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "然而，国家能源与工业主管部门",
+    "expect_closure_pair": [
+      "国家能源与工业主管部门于2026年发布了跨区域电网互联与高端装备制造业能效提升实施方案。",
+      "这一实施方案显著提高了清洁电力在沿海与内陆重工业负荷中心的消纳比例并降低了15%输电损耗。"
+    ],
+    "forbidden_sparse_terms": ["的", "了", "在", "和", "与"],
+    "title": "2026年跨区域电网互联与高端装备制造业能效提升年度报告",
+    "body": "周末社区园艺爱好者在郊外公园举办了春季花卉摄影与盆栽修剪交流活动。然而，国家能源与工业主管部门于2026年发布了跨区域电网互联与高端装备制造业能效提升实施方案。这一实施方案显著提高了清洁电力在沿海与内陆重工业负荷中心的消纳比例并降低了15%输电损耗。\n\n多地港口集团联合铁路货运部门启用了多式联运数字化调度平台，使精密机床与电子元器件集装箱在港口的周转时间缩短了18%。机械制造与轨道交通装备骨干企业持续增加基础工艺研发投入，精密轴承与工业传感器订单量在2026-Q1保持稳健增长。针对中小型配套制造企业的技改专项信贷政策逐步落地，推动了铸造与热处理车间在能耗监测和质量追溯环节的标准化升级。\n\n电力调度中心公布的季度运行数据显示，抽水蓄能电站与水电调峰能力的协同配置有效平抑了夏季用电高峰波动。高等工科院校与地方产业集群共建的实训基地扩大了招生规模，为自动化产线维护与精密检测岗位输送了大批专业技术人才。财政与审计部门严格执行基础设施专项资金绩效评估机制，优先保障防洪排涝设施、内河航道疏浚及多式联运货运枢纽改造项目按计划推进。内河航运与干线铁路的衔接能力进一步增强，大宗工业原材料运输成本较上一年度明显回落。多家独立经济研究机构的调研结果表明，围绕绿色冶金与高可靠性工业零部件的长期产能布局正在稳步展开。"
+  },
+  {
+    "id": "alias_zho_news",
+    "lang": "zho",
+    "alias_of": "core_cmn_news",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "cmn",
+    "expected_resolved_plugin": "morpheme-seg:zh",
+    "expected_routed_type": "Type2CjkLattice",
+    "forbidden_sparse_terms": ["的", "了", "在", "和", "与"],
+    "title": "2026年跨区域电网互联与高端装备制造业能效提升年度报告",
+    "body": "周末社区园艺爱好者在郊外公园举办了春季花卉摄影与盆栽修剪交流活动。然而，国家能源与工业主管部门于2026年发布了跨区域电网互联与高端装备制造业能效提升实施方案。这一实施方案显著提高了清洁电力在沿海与内陆重工业负荷中心的消纳比例并降低了15%输电损耗。\n\n多地港口集团联合铁路货运部门启用了多式联运数字化调度平台，使精密机床与电子元器件集装箱在港口的周转时间缩短了18%。机械制造与轨道交通装备骨干企业持续增加基础工艺研发投入，精密轴承与工业传感器订单量在2026-Q1保持稳健增长。针对中小型配套制造企业的技改专项信贷政策逐步落地，推动了铸造与热处理车间在能耗监测和质量追溯环节的标准化升级。\n\n电力调度中心公布的季度运行数据显示，抽水蓄能电站与水电调峰能力的协同配置有效平抑了夏季用电高峰波动。高等工科院校与地方产业集群共建的实训基地扩大了招生规模，为自动化产线维护与精密检测岗位输送了大批专业技术人才。财政与审计部门严格执行基础设施专项资金绩效评估机制，优先保障防洪排涝设施、内河航道疏浚及多式联运货运枢纽改造项目按计划推进。内河航运与干线铁路的衔接能力进一步增强，大宗工业原材料运输成本较上一年度明显回落。多家独立经济研究机构的调研结果表明，围绕绿色冶金与高可靠性工业零部件的长期产能布局正在稳步展开。"
+  },
+  {
+    "id": "core_jpn_news",
+    "lang": "jpn",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "jpn",
+    "expected_resolved_plugin": "morpheme-seg:ja",
+    "expected_routed_type": "Type2CjkLattice",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "しかし、経済産業省は",
+    "expect_closure_pair": [
+      "経済産業省は2026年度の国内産業基盤強化策として送電網の広域連系と半導体工場の省電力化を柱とする総合計画を正式に発表した。",
+      "全国の工業地帯で変電設備の更新を加速し、コンテナ輸送とサプライチェーンの電力コストを18%削減した。"
+    ],
+    "forbidden_sparse_terms": ["は", "が", "を", "の", "に", "で"],
+    "title": "2026年度送電網の広域連系および半導体工場の省電力化に関する総合経済報告",
+    "body": "週末に郊外の木造アトリエで水彩画同好会の会員たちが春草の静物スケッチを穏やかに楽しんだ。近隣の古い茶室でも季節の和菓子を味わう少人数の句会が静かに開かれた。しかし、経済産業省は2026年度の国内産業基盤強化策として送電網の広域連系と半導体工場の省電力化を柱とする総合計画を正式に発表した。全国の工業地帯で変電設備の更新を加速し、コンテナ輸送とサプライチェーンの電力コストを18%削減した。\n\n地方自治体の港湾局は送電網の広域連系に合わせて鉄道貨物との接続効率を高める自動荷役システムを導入し、輸出向け半導体製造装置のコンテナ滞留時間を22%短縮した。工作機械メーカー各社は半導体工場の省電力化に向けた研究開発投資を拡大し、高効率モーターや光学検査装置の受注残高が2026-Q1において前年同期を15%上回る水準で推移している。中小部品供給企業に対しては送電網の広域連系に伴う特別償却制度が適用され、生産ラインの品質管理工程における計測自動化が着実に普及し始めた。\n\n電力広域的運営推進機関の2026年度報告によれば、送電網の広域連系によって再生可能エネルギーの出力制御率が12%低下し、半導体工場向けの長期電力供給契約が安定化した。高専および理工系大学と連携した省電力化技術者育成プログラムの受講者数が14%増加し、製造現場における保守運用人材の確保に確かな成果が見られる。財務当局は公共インフラ債の発行計画を厳格な財政規律の下で運用し、防災対策を施した物流幹線道路と港湾岸壁の耐震補強を2026-07-01から優先的に進めている。民間調査機関の四半期調査では2026年後半に向けてサプライチェーン強靭化と半導体工場の省電力化投資を両立する動きが全国的に広がっている。"
+  },
+  {
+    "id": "core_spa_news",
+    "lang": "spa",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "spa",
+    "expected_resolved_plugin": "morpheme-seg:es",
+    "expected_routed_type": "Type1Inflected",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "Sin embargo, el Banco Central Europeo",
+    "expect_closure_pair": [
+      "el Banco Central Europeo aprobó en 2026-Q1 una emisión de bonos de modernización eléctrica por 45 millones de euros para reducir las tarifas industriales un 3.6% en Madrid y Bilbao.",
+      "Esta emisión financió nuevas subestaciones de alta tensión y corredores ferroviarios de mercancías hacia los puertos atlánticos."
+    ],
+    "forbidden_sparse_terms": ["el", "la", "los", "las", "de", "en", "con"],
+    "title": "Banco Central Europeo y Modernización Eléctrica Industrial en Madrid 2026",
+    "body": "Los aficionados locales a la jardinería catalogaron flores silvestres por senderos rurales durante las mañanas templadas de primavera en pequeños pueblos montañosos. Sin embargo, el Banco Central Europeo aprobó en 2026-Q1 una emisión de bonos de modernización eléctrica por 45 millones de euros para reducir las tarifas industriales un 3.6% en Madrid y Bilbao. Esta emisión financió nuevas subestaciones de alta tensión y corredores ferroviarios de mercancías hacia los puertos atlánticos.\n\nLas autoridades portuarias confirmaron que las plataformas digitales de despacho aduanero acortaron un 17% los tiempos de espera de contenedores para exportadores de maquinaria pesada y componentes ferroviarios. Los talleres de ingeniería mecánica ampliaron sus carteras de pedidos exteriores gracias a la regularidad de las conexiones intermodales entre terminales marítimas y centros logísticos del interior peninsular. Los auditores fiscales independientes señalaron que la rehabilitación energética de polígonos manufactureros redujo la demanda invernal de gas importado sin alterar los turnos productivos.\n\nLos clubes vecinales de cerámica organizaron talleres artesanales de esmaltado durante el fin de semana en centros culturales municipales. Las agrupaciones corales ensayaron canciones populares tradicionales en auditorios históricos cada miércoles por la tarde. Las panaderías familiares presentaron panes integrales elaborados con harinas molidas en molinos hidráulicos restaurados.\n\nLos operadores de transmisión eléctrica firmaron acuerdos transfronterizos para equilibrar la generación eólica marina con centrales hidroeléctricas de bombeo en zonas alpinas y pirenaicas durante el verano de 2026. Las universidades politécnicas incrementaron un 14% la matrícula en programas duales de mantenimiento electrónico y automatización industrial. La banca de desarrollo habilitó líneas de crédito estables para proveedores de sensores ópticos y equipos metalúrgicos de bajas emisiones hasta finales de la década."
+  },
+  {
+    "id": "core_ara_vocalized",
+    "lang": "ara",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "ara",
+    "expected_resolved_plugin": "morpheme-seg:ar",
+    "expected_routed_type": "Type3ArabicClitic",
+    "verify_arabic_orthography_preservation": true,
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "وَمَعَ ذَلِكَ، أَعْلَنَتِ",
+    "expect_closure_pair": [
+      "أَعْلَنَتِ الْوِزَارَةُ فِي مَطْلَعِ عَامِ 2026 خُطَّةً تَنْفِيذِيَّةً شَامِلَةً لِتَحْدِيثِ الشَّبَكَاتِ الْكَهْرَبَائِيَّةِ وَرَفْعِ كَفَاءَةِ الْإِمْدَادَاتِ الْمُسْتَقِرَّةِ لِلْمَصَانِعِ بِنِسْبَةِ 14%.",
+      "هَذِهِ الشَّبَكَاتُ الْحَدِيثَةُ خَفَّضَتْ تَكَالِيفَ الْإِنْتَاجِ وَالشَّحْنِ فِي الْمَوَانِئِ الصِّنَاعِيَّةِ وَالسِّكَكِ الْحَدِيدِيَّةِ."
+    ],
+    "forbidden_sparse_terms": ["في", "من", "على", "إلى", "الى"],
+    "title": "تقرير تحديث الشبكات الكهربائية والإمدادات الصناعية لعام 2026",
+    "body": "نَظَّمَ هُوَاةُ الرَّسْمِ الْمَحَلِّيُّونَ مَعْرِضاً فَنِّيّاً صَغِيراً لِلْمَنَاظِرِ الرِّيفِيَّةِ الْهَادِئَةِ فِي قَاعَةِ الْبَلَدِيَّةِ الْقَدِيمَةِ خِلَالَ عُطْلَةِ الْأُسْبُوعِ. وَمَعَ ذَلِكَ، أَعْلَنَتِ الْوِزَارَةُ فِي مَطْلَعِ عَامِ 2026 خُطَّةً تَنْفِيذِيَّةً شَامِلَةً لِتَحْدِيثِ الشَّبَكَاتِ الْكَهْرَبَائِيَّةِ وَرَفْعِ كَفَاءَةِ الْإِمْدَادَاتِ الْمُسْتَقِرَّةِ لِلْمَصَانِعِ بِنِسْبَةِ 14%. هَذِهِ الشَّبَكَاتُ الْحَدِيثَةُ خَفَّضَتْ تَكَالِيفَ الْإِنْتَاجِ وَالشَّحْنِ فِي الْمَوَانِئِ الصِّنَاعِيَّةِ وَالسِّكَكِ الْحَدِيدِيَّةِ.\n\nوبدأت إدارات الموانئ الإقليمية تشغيل أنظمة مناولة آلية متكاملة مع قطارات البضائع في 2026-Q1 مما قلص زمن انتظار الحاويات في ساحات التفريغ الجمركي بنسبة 18%. وسجلت مصانع المعدات الكهربائية والمضخات الصناعية نمواً متواصلاً في طلبات التصدير نتيجة تحسن انتظام خطوط الملاحة البحرية الإقليمية. وخصصت المصارف التنموية تسهيلات ائتمانية طويلة الأجل لورش التصنيع الدقيق من أجل استبدال الأفران القديمة بوحدات حرارية منخفضة الاستهلاك.\n\nوأشارت تقارير المراقبة المالية المستقلة إلى التزام الجهات المنفذة بسقوف الميزانيات المعتمدة لمشاريع تقوية الأرصفة البحرية وتوسعة مسارات الشحن البري السريع. وارتفع عدد الملتحقين بمعاهد الصيانة الصناعية والتشغيل الآلي بنسبة 12% لتلبية احتياجات خطوط الإنتاج الحديثة في المدن الصناعية الجديدة. وأوضح مركز التحكم الوطني أن ربط محطات التخزين الاحتياطي بشبكات الجهد العالي وفر هامش أمان إضافياً يمنع انقطاع التيار الكهربائي عن المنشآت المعدنية الحيوية خلال ذروة الطلب الصيفي. وأفادت غرف التجارة والصناعة بأن رقمنة إجراءات التخليص الجمركي خفضت ساعات المعالجة الإدارية لشحنات قطع الغيار والمواد الخام عبر المعابر الحدودية. وتوقعت مراكز الدراسات الاقتصادية استمرار التوسع المتوازن في الصادرات التحويلية خلال النصف الثاني من عام 2026 بفضل استقرار الإمدادات الكهربائية وتكامل البنية التحتية للنقليات."
+  },
+  {
+    "id": "alias_arb_vocalized",
+    "lang": "arb",
+    "alias_of": "core_ara_vocalized",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "ara",
+    "expected_resolved_plugin": "morpheme-seg:ar",
+    "expected_routed_type": "Type3ArabicClitic",
+    "verify_arabic_orthography_preservation": true,
+    "forbidden_sparse_terms": ["في", "من", "على", "إلى", "الى"],
+    "title": "تقرير تحديث الشبكات الكهربائية والإمدادات الصناعية لعام 2026",
+    "body": "نَظَّمَ هُوَاةُ الرَّسْمِ الْمَحَلِّيُّونَ مَعْرِضاً فَنِّيّاً صَغِيراً لِلْمَنَاظِرِ الرِّيفِيَّةِ الْهَادِئَةِ فِي قَاعَةِ الْبَلَدِيَّةِ الْقَدِيمَةِ خِلَالَ عُطْلَةِ الْأُسْبُوعِ. وَمَعَ ذَلِكَ، أَعْلَنَتِ الْوِزَارَةُ فِي مَطْلَعِ عَامِ 2026 خُطَّةً تَنْفِيذِيَّةً شَامِلَةً لِتَحْدِيثِ الشَّبَكَاتِ الْكَهْرَبَائِيَّةِ وَرَفْعِ كَفَاءَةِ الْإِمْدَادَاتِ الْمُسْتَقِرَّةِ لِلْمَصَانِعِ بِنِسْبَةِ 14%. هَذِهِ الشَّبَكَاتُ الْحَدِيثَةُ خَفَّضَتْ تَكَالِيفَ الْإِنْتَاجِ وَالشَّحْنِ فِي الْمَوَانِئِ الصِّنَاعِيَّةِ وَالسِّكَكِ الْحَدِيدِيَّةِ.\n\nوبدأت إدارات الموانئ الإقليمية تشغيل أنظمة مناولة آلية متكاملة مع قطارات البضائع في 2026-Q1 مما قلص زمن انتظار الحاويات في ساحات التفريغ الجمركي بنسبة 18%. وسجلت مصانع المعدات الكهربائية والمضخات الصناعية نمواً متواصلاً في طلبات التصدير نتيجة تحسن انتظام خطوط الملاحة البحرية الإقليمية. وخصصت المصارف التنموية تسهيلات ائتمانية طويلة الأجل لورش التصنيع الدقيق من أجل استبدال الأفران القديمة بوحدات حرارية منخفضة الاستهلاك.\n\nوأشارت تقارير المراقبة المالية المستقلة إلى التزام الجهات المنفذة بسقوف الميزانيات المعتمدة لمشاريع تقوية الأرصفة البحرية وتوسعة مسارات الشحن البري السريع. وارتفع عدد الملتحقين بمعاهد الصيانة الصناعية والتشغيل الآلي بنسبة 12% لتلبية احتياجات خطوط الإنتاج الحديثة في المدن الصناعية الجديدة. وأوضح مركز التحكم الوطني أن ربط محطات التخزين الاحتياطي بشبكات الجهد العالي وفر هامش أمان إضافياً يمنع انقطاع التيار الكهربائي عن المنشآت المعدنية الحيوية خلال ذروة الطلب الصيفي. وأفادت غرف التجارة والصناعة بأن رقمنة إجراءات التخليص الجمركي خفضت ساعات المعالجة الإدارية لشحنات قطع الغيار والمواد الخام عبر المعابر الحدودية. وتوقعت مراكز الدراسات الاقتصادية استمرار التوسع المتوازن في الصادرات التحويلية خلال النصف الثاني من عام 2026 بفضل استقرار الإمدادات الكهربائية وتكامل البنية التحتية للنقليات."
+  },
+  {
+    "id": "core_rus_news",
+    "lang": "rus",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "rus",
+    "expected_resolved_plugin": "morpheme-seg:ru",
+    "expected_routed_type": "Type1Inflected",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "Однако Министерство энергетики",
+    "expect_closure_pair": [
+      "Министерство энергетики утвердило в 2026-Q1 комплексную программу модернизации магистральных электрических сетей и портовой логистики стоимостью 64 млрд рублей.",
+      "Этот проект снизил тарифные издержки машиностроительных заводов на 4.2% и ускорил железнодорожные перевозки экспортных контейнеров."
+    ],
+    "forbidden_sparse_terms": ["в", "на", "и", "для", "с", "по"],
+    "title": "Программа модернизации электрических сетей и портовой логистики в 2026 году",
+    "body": "Любители садоводства провели весеннюю выставку декоративных кустарников и полевых цветов в небольшом районном парке отдыха на выходных. Художники-акварелисты зарисовали тихие березовые аллеи, старинные деревянные беседки и цветущие яблоневые сады на пленэре. Однако Министерство энергетики утвердило в 2026-Q1 комплексную программу модернизации магистральных электрических сетей и портовой логистики стоимостью 64 млрд рублей. Этот проект снизил тарифные издержки машиностроительных заводов на 4.2% и ускорил железнодорожные перевозки экспортных контейнеров.\n\nРегиональные портовые терминалы внедрили автоматизированные крановые комплексы в рамках портовой логистики, которые сократили время обработки грузовых составов на 19% при перевалке промышленного оборудования. Предприятия точного приборостроения и энергетического машиностроения увеличили портфель долгосрочных заказов благодаря модернизации электрических сетей производственных площадок. Независимые финансовые аудиторы подтвердили строгое соблюдение бюджетных лимитов при реконструкции причальных стенок и речных шлюзов в 2026 году.\n\nСистемные операторы энергосистемы завершили строительство высоковольтных электрических сетей между гидроэлектростанциями и крупными металлургическими кластерами к 2026-07-01. Технические университеты расширили набор студентов на факультеты силовой электроники и промышленной автоматизации на 15% совместно с профильными заводами. Банки развития открыли целевые кредитные линии на 18 млрд рублей для модернизации плавильных печей и внедрения оптических систем контроля качества на средних промышленных предприятиях. Цифровые таможенные платформы портовой логистики ускорили оформление трансграничных поставок комплектующих для железнодорожного машиностроения и электротехнических цехов на 14%. Речные пароходства завершили плановые дноуглубительные работы на ключевых судоходных участках для бесперебойной навигации грузовых барж. Аналитические центры прогнозируют устойчивый рост выпуска высокотехнологичных комплектующих во втором полугодии 2026 года при сохранении предсказуемых тарифов на базовую электроэнергию."
+  },
+  {
+    "id": "core_fra_news",
+    "lang": "fra",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "fra",
+    "expected_resolved_plugin": "morpheme-seg:fr",
+    "expected_routed_type": "Type1Inflected",
+    "expect_trimmed_connectives_min": 1,
+    "forbidden_untrimmed_prefix": "Cependant, la Banque centrale européenne",
+    "expect_closure_pair": [
+      "la Banque centrale européenne et l'Agence nationale de l'énergie ont validé en 2026-Q1 un programme d'obligations industrielles de 38 milliards euros pour moderniser le réseau électrique à Lyon et Marseille.",
+      "Ce programme a réduit les coûts de transport d'électricité de 3.4% pour les usines de semi-conducteurs et les terminaux ferroviaires."
+    ],
+    "forbidden_sparse_terms": ["le", "la", "les", "de", "des", "dans", "pour"],
+    "title": "Banque centrale européenne et modernisation du réseau électrique industriel 2026",
+    "body": "Les amateurs locaux de botanique ont recensé des orchidées sauvages le long des sentiers forestiers durant les matinées douces du printemps. Des aquarellistes retraités ont également dessiné de paisibles ponts de pierre moussus et des vergers fleuris au bord des ruisseaux villageois. Cependant, la Banque centrale européenne et l'Agence nationale de l'énergie ont validé en 2026-Q1 un programme d'obligations industrielles de 38 milliards euros pour moderniser le réseau électrique à Lyon et Marseille. Ce programme a réduit les coûts de transport d'électricité de 3.4% pour les usines de semi-conducteurs et les terminaux ferroviaires.\n\nLes autorités portuaires ont déployé des portiques automatisés reliés au réseau électrique industriel et aux corridors de fret ferroviaire, diminuant de 17% la durée de transit des conteneurs de machines-outils en 2026. Les fabricants d'équipements optiques et de transformateurs haute tension soutenus par la Banque centrale européenne ont enregistré une hausse de 15% des commandes d'exportation. Les auditeurs publics indépendants ont souligné que l'isolation thermique des ateliers métallurgiques a abaissé la consommation hivernale de gaz naturel sans ralentir les cadences logistiques.\n\nLes gestionnaires du réseau électrique industriel ont signé des accords d'interconnexion équilibrant la production éolienne maritime avec les barrages hydroélectriques alpins dès 2026-07-01. Les instituts polytechniques ont augmenté de 13% les inscriptions en maintenance robotique et en électronique de puissance en partenariat avec les fonderies régionales. Les banques régionales de développement ont accordé 14 milliards euros de lignes de crédit durables aux sous-traitants aéronautiques et chimiques jusqu'en 2030."
+  },
+  {
+    "id": "core_deu_news",
+    "lang": "deu",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "deu",
+    "expected_resolved_plugin": "morpheme-seg:de",
+    "expected_routed_type": "Type1Inflected",
+    "forbidden_single_german_nouns": [
+      "Produktion",
+      "Industrie",
+      "Kraftwerke",
+      "Maschinen",
+      "Lieferketten"
+    ],
+    "forbidden_sparse_terms": ["der", "die", "das", "und", "in", "mit"],
+    "title": "Europäische Zentralbank und Stromnetz Modernisierung Bericht 2026",
+    "body": "Im ersten Quartal 2026 veröffentlichte die Europäische Zentralbank gemeinsam mit der Deutschen Bundesbank eine umfassende Untersuchung zur Stabilität der Industrie und der Produktion in Mitteleuropa. Moderne Kraftwerke senkten die Großhandelspreise für Industriestrom um 4.5% nach dem Ausbau grenzüberschreitender Hochspannungsleitungen zwischen Nordsee und Süddeutschland. Öffentliche Netzagenturen bestätigten, dass modernisierte Umspannwerke den Transport von Windstrom zu metallurgischen Standorten erheblich beschleunigten.\n\nAuch die EZB Bankenaufsicht meldete für 2026-Q1 solide Investitionen von 36B EUR in effiziente Maschinen und automatisierte optische Prüfverfahren. Regionale Lieferketten im kombinierten Schienenverkehr profitierten von digitalisierten Zollverfahren und erweiterten Umschlagkapazitäten an wichtigen Binnenhäfen am Rhein. Mittelständische Zulieferer rüsteten thermische Industrieöfen um und reduzierten den Erdgasbedarf während der Wintermonate um 14%. Fachverbände berichteten über wachsende Auftragsbestände bei Präzisionsgetrieben sowie Leistungselektronik für den europäischen Schienenfahrzeugbau.\n\nBerufsschulen und technische Hochschulen verzeichneten steigende Ausbildungszahlen in der Elektrotechnik sowie in der automatisierten Instandhaltung. Öffentliche Vergabestellen führten verbindliche Haltbarkeitskriterien für Hochspannungstransformatoren, Stahlträger und Bahnschwellen ab 2026-07-01 ein. Unabhängige Wirtschaftsforschungsinstitute prognostizierten ein ausgeglichenes BIP Wachstum für das zweite Halbjahr 2026 bei verlässlichen Kreditbedingungen. Übertragungsnetzbetreiber koordinierten geplante Wartungsfenster, um Spannungsschwankungen zwischen Küstenwindparks und Pumpspeicherwerken in den Alpen auszuschließen. Hafenbehörden in Hamburg und Bremen verkürzten die Abfertigungszeiten für Exportcontainer durch synchronisierte Güterzugfahrpläne deutlich. Regionale Förderbanken stellten zweckgebundene Betriebsmittelkredite für mittelständische Hersteller von Messinstrumenten und Sensoren in mehreren Bundesländern bereit. Wasserstraßenämter schlossen planmäßige Baggerarbeiten an zentralen Schleusen ab und sicherten konstante Abladetiefen für den Binnenschiffstransport. Langfristige Stromlieferverträge sicherten planbare Energiekosten für chemische Werke und Gießereien bis zum Ende des Jahrzehnts."
+  },
+  {
+    "id": "core_hin_news",
+    "lang": "hin",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "hin",
+    "expected_resolved_plugin": "morpheme-seg:hi",
+    "expected_routed_type": "Type4DevanagariAbugida",
+    "forbidden_sparse_terms": ["ने", "में", "का", "की", "के", "और"],
+    "title": "2026 विद्युत ग्रिड आधुनिकीकरण और औद्योगिक विनिर्माण समीक्षा",
+    "body": "केंद्रीय उद्योग और ऊर्जा मंत्रालय ने वर्ष 2026 में क्षेत्रीय विनिर्माण कारखानों और उच्च क्षमता वाले विद्युत ग्रिड आधुनिकीकरण के लिए ₹250 करोड़ की विस्तृत कार्ययोजना लागू की है। पहली तिमाही 2026-Q1 के आधिकारिक आंकड़ों के अनुसार विद्युत ग्रिड आधुनिकीकरण और नए सबस्टेशनों के चालू होने से भारी अभियांत्रिकी कारखानों को मिलने वाली बिजली आपूर्ति अधिक स्थिर हुई है॥\n\nबंदरगाह प्राधिकरणों ने मालगाड़ी नेटवर्क के साथ समन्वित कंटेनर प्रबंधन प्रणाली शुरू की है जिससे निर्यात खेपों के ठहराव समय में 18% की कमी दर्ज की गई। सटीक मशीनरी और विद्युत ट्रांसफार्मर बनाने वाली औद्योगिक इकाइयों के निर्यात आदेशों में निरंतर वृद्धि देखी गई है तथा घरेलू आपूर्ति श्रृंखला में कच्चे माल की आवाजाही सुगम हुई है। मध्यम और लघु कारखानों ने ऊर्जा दक्ष भट्टियों और स्वचालित गुणवत्ता परीक्षण उपकरणों की स्थापना के लिए 50 लाख रुपये तक की रियायती पूंजीगत ऋण योजनाओं का व्यापक उपयोग किया है।\n\nराष्ट्रीय ग्रिड परिचालन केंद्र ने स्पष्ट किया कि जलविद्युत और सौर भंडारण इकाइयों के एकीकृत संचालन से ग्रीष्मकालीन अधिकतम मांग के दौरान भी निर्बाध बिजली आपूर्ति सुनिश्चित रहेगी॥ तकनीकी प्रशिक्षण संस्थानों और अभियांत्रिकी महाविद्यालयों में औद्योगिक रखरखाव पाठ्यक्रमों के नामांकन में 12% की बढ़ोतरी दर्ज की गई है। वित्त और लेखा परीक्षा विभाग ने बुनियादी ढांचा परियोजनाओं की समयबद्ध समीक्षा करते हुए मालवाहक रेल गलियारों और नदी बंदरगाहों के विस्तार कार्यों को प्राथमिकता दी है। सीमा शुल्क प्रक्रियाओं के पूर्ण डिजिटलीकरण से मशीनरी पुर्जों और औद्योगिक रसायनों की निकासी में लगने वाला प्रशासनिक समय उल्लेखनीय रूप से घटा है। स्वतंत्र आर्थिक अनुसंधान संस्थानों के त्रैमासिक सर्वेक्षण बताते हैं कि स्थिर ऊर्जा लागत और बेहतर परिवहन संपर्क के कारण वर्ष 2026 की दूसरी छमाही में औद्योगिक उत्पादन संतुलित गति से आगे बढ़ेगा॥"
+  },
+  {
+    "id": "ext_tur_news",
+    "lang": "tur",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "tur",
+    "expected_resolved_plugin": "morpheme-seg:tr",
+    "expected_routed_type": "Type5Agglutinative",
+    "title": "2026 Elektrik Şebekesi Modernizasyonu ve Sanayi Lojistiği Raporu",
+    "body": "Sanayi ve enerji bakanlığı 2026 yılında bölgesel üretim merkezlerini yüksek gerilimli elektrik şebekesi modernizasyonu ile liman demiryolu hatlarına bağlayan kapsamlı yatırım paketini resmen yürürlüğe koydu. İlk çeyrek 2026-Q1 verilerine göre yeni trafo merkezlerinin zamanında devreye alınması ağır makine fabrikalarında toptan enerji maliyetlerini 4.2% oranında düşürdü ve sanayi bölgelerinde üretim sürekliliğini belirgin biçimde güçlendirdi.\n\nBölgesel liman işletmeleri yük trenleriyle eşgüdümlü çalışan otomatik konteyner aktarma vinçlerini devreye alarak ihracat sevkiyatlarında ortalama bekleme sürelerini 17% azalttı. Hassas makine parçaları, demiryolu çekiş sistemleri ve yüksek verimli elektrik motorları üreten tesislerin dış sipariş hacmi düzenli deniz taşımacılığı bağlantıları sayesinde istikrarlı biçimde büyüdü. Kalkınma bankaları orta ölçekli metal dökümhanelerinde düşük emisyonlu elektrikli fırınların kurulması ve optik kalite kontrol sensörlerinin yaygınlaştırılması için uygun koşullu uzun vadeli yatırım kredileri sağladı.\n\nTeknik üniversiteler ve meslek yüksekokulları endüstriyel otomasyon, robotik bakım ile güç elektroniği bölümlerinde uygulamalı eğitim kontenjanlarını bu dönem 14% artırdı. Bağımsız kamu mali denetçileri demiryolu lojistik merkezleri, nehir terminalleri ve rıhtım güçlendirme projelerinin meclis tarafından onaylanan bütçe takvimine tam uyumlu ilerlediğini doğruladı. Ulusal elektrik şebeke kontrol merkezi hidroelektrik pompaj depolama santralleri ile rüzgar enerjisi kapasitesinin entegre yönetimi sayesinde yaz aylarındaki zirve tüketim dönemlerinde kesintisiz arz güvenliğinin korunduğunu açıkladı. Kimya ve metalürji tesisleri tarafından imzalanan uzun dönemli yenilenebilir enerji tedarik sözleşmeleri on yılın sonuna kadar öngörülebilir taban fiyatlar oluşturdu. Ticaret odaları sınır geçişlerinde devreye alınan yeni elektronik veri paylaşım sistemlerinin uluslararası nakliye belgelerindeki idari işlem yükünü ciddi oranda hafiflettiğini bildirdi. Gümrük işlemlerinin tümüyle dijitalleşmesi sınır kapılarında yedek parça ve hammadde geçiş sürelerini önemli ölçüde kısaltırken bağımsız ekonomi araştırma kurumları 2026 yılının ikinci yarısında dengeli ve sürdürülebilir sanayi büyümesinin devam edeceğini öngördü."
+  },
+  {
+    "id": "ext_vie_news",
+    "lang": "vie",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "vie",
+    "expected_resolved_plugin": "morpheme-seg:vi",
+    "expected_routed_type": "Type6UnspacedOther",
+    "title": "Báo cáo hiện đại hóa lưới điện và chuỗi cung ứng công nghiệp năm 2026",
+    "body": "Bộ Công Thương và cơ quan điều tiết năng lượng đã công bố kế hoạch hiện đại hóa lưới điện cao thế năm 2026 nhằm kết nối các khu công nghiệp chế tạo với hệ thống cảng biển và đường sắt vận tải hàng hóa. Số liệu quý 2026-Q1 cho thấy các trạm biến áp mới giúp giảm 3.9% chi phí điện năng cho các nhà máy cơ khí chính xác và linh kiện bán dẫn.\n\nCác doanh nghiệp khai thác cảng biển đã vận hành hệ thống cẩu tự động kết nối trực tiếp với tàu hỏa liên vận, qua đó rút ngắn 18% thời gian lưu bãi của container xuất khẩu. Khối lượng đơn đặt hàng thiết bị điện, máy biến áp và cảm biến quang học tăng trưởng ổn định nhờ lịch trình vận tải biển đúng hạn. Các ngân hàng phát triển đã phân bổ gói tín dụng ưu đãi dài hạn cho các xưởng đúc kim loại vừa và nhỏ để thay thế lò nhiệt cũ bằng dây chuyền tiết kiệm năng lượng.\n\nCác trường đại học kỹ thuật mở rộng 15% chỉ tiêu đào tạo kỹ sư tự động hóa và bảo trì hệ thống điện công nghiệp tại các vùng kinh tế trọng điểm. Trung tâm điều độ hệ thống điện quốc gia khẳng định việc phối hợp giữa thủy điện tích năng và điện gió ngoài khơi bảo đảm nguồn cung ổn định trong mùa nắng nóng cao điểm. Việc số hóa hoàn toàn thủ tục hải quan điện tử đã cắt giảm đáng kể thời gian thông quan nguyên liệu thô, tạo nền tảng vững chắc cho tăng trưởng sản xuất công nghiệp trong nửa cuối năm 2026."
+  },
+  {
+    "id": "ext_tha_news",
+    "lang": "tha",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "tha",
+    "expected_resolved_plugin": "morpheme-seg:th",
+    "expected_routed_type": "Type6UnspacedOther",
+    "title": "รายงานการพัฒนาระบบสายส่งไฟฟ้าและโลจิสติกส์อุตสาหกรรมปี 2026",
+    "body": "กระทรวงพลังงานและกระทรวงอุตสาหกรรมประกาศแผนพัฒนาระบบสายส่งไฟฟ้าแรงสูงในปี 2026 เพื่อเชื่อมโยงนิคมอุตสาหกรรมเครื่องจักรกลเข้ากับท่าเรือน้ำลึกและโครงข่ายรถไฟรางคู่ทั่วภูมิภาค.\nข้อมูลไตรมาส 2026-Q1 ระบุว่าการเปิดใช้งานสถานีไฟฟ้าย่อยแห่งใหม่ช่วยลดต้นทุนพลังงานของโรงงานอิเล็กทรอนิกส์และโรงงานผลิตชิ้นส่วนยานยนต์ลง 4.1% อย่างต่อเนื่อง.\n\nการท่าเรือได้ติดตั้งระบบปั้นจั่นอัตโนมัติเชื่อมต่อขบวนรถไฟขนส่งตู้คอนเทนเนอร์ทำให้ระยะเวลารอคอยสินค้าส่งออกลดลง 16% ในท่าเรือหลัก.\nผู้ผลิตหม้อแปลงไฟฟ้าและอุปกรณ์วัดแสงความละเอียดสูงมียอดคำสั่งซื้อจากต่างประเทศเพิ่มขึ้นตามความสม่ำเสมอของเส้นทางเดินเรือภูมิภาค.\nสถาบันการเงินเพื่อการพัฒนาอนุมัติสินเชื่อดอกเบี้ยต่ำให้โรงงานขนาดกลางปรับปรุงเตาหลอมโลหะประสิทธิภาพสูงและติดตั้งระบบตรวจสอบคุณภาพอัตโนมัติ.\n\nมหาวิทยาลัยเทคโนโลยีขยายหลักสูตรฝึกอบรมวิศวกรซ่อมบำรุงระบบไฟฟ้ากำลังเพิ่มขึ้น 13% เพื่อรองรับสายการผลิตอัตโนมัติ.\nศูนย์ควบคุมระบบกำลังไฟฟ้าแห่งชาติยืนยันว่าการบริหารจัดการโรงไฟฟ้าพลังน้ำแบบสูบกลับร่วมกับพลังงานแสงอาทิตย์ช่วยรักษาเสถียรภาพแรงดันไฟฟ้าในช่วงฤดูร้อน.\nการปรับปรุงระบบศุลกากรอิเล็กทรอนิกส์ช่วยลดขั้นตอนเอกสารนำเข้าวัตถุดิบอุตสาหกรรมและสนับสนุนการขยายตัวของการผลิตตลอดครึ่งหลังของปี 2026."
+  },
+  {
+    "id": "fallback_yue_news",
+    "lang": "yue",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "fallback-zero-res",
+    "expected_resolved_plugin": "fallback-zero-res",
+    "expected_routed_type": "Type0Fallback",
+    "title": "2026年區域電網升級同工業物流協調發展報告",
+    "body": "工業同能源主管部門喺2026年公佈咗新一輪跨區域電網升級同高端製造業節能實施方案。沿海同內陸主要工業園區嘅高壓變電站改造工程已經喺2026-Q1按期完成，明顯提升咗清潔電力喺重工業廠房嘅供應穩定度同埋減低咗14%輸電損耗。\n\n多個港口營運機構聯同鐵路貨運部門啟用咗自動化貨櫃調度系統，令精密機械同電子零件貨櫃喺碼頭嘅停留時間縮短咗17%。機械製造同軌道交通設備企業持續增加研發投資，工業感測器同精密軸承訂單喺第一季保持穩定增長。發展銀行針對中小型零件廠推出咗低息設備更新貸款，協助鑄造車間安裝高效能電爐同自動化品質檢測儀器。\n\n電力調度中心嘅季度數據顯示，抽水蓄能電站同海上風電嘅協同運作有效平衡咗夏季用電高峰負荷。理工院校同地方工業園區合作擴大咗電力維護技術課程嘅招生名額，為自動化生產線提供充足專業人才。海關電子化申報系統大幅減少咗跨境工業原材料嘅清關時間，獨立經濟研究機構預計2026年下半年製造業出口同固定資產投資會繼續平穩增長。"
+  },
+  {
+    "id": "fallback_swa_news",
+    "lang": "swa",
+    "expected_verdict": "PASS",
+    "expected_plugin_id": "fallback-zero-res",
+    "expected_resolved_plugin": "fallback-zero-res",
+    "expected_routed_type": "Type0Fallback",
+    "title": "Ripoti ya Miundombinu ya Nishati na Viwanda Mwaka 2026",
+    "body": "Wizara ya viwanda na nishati imezindua mpango mpana wa mwaka 2026 unaolenga kuimarisha njia za kusafirisha umeme na kuunganisha maeneo ya uzalishaji na bandari kuu za kikanda. Takwimu za 2026-Q1 zinaonyesha kuwa njia za kusafirisha umeme na vituo vipya vya kupozea umeme vimepunguza hitilafu za mara kwa mara katika viwanda vya chuma na mitambo mizito.\n\nMamlaka za bandari zimeanza kutumia mifumo ya kisasa ya kupakia makontena moja kwa moja kwenye treni za mizigo na hivyo kupunguza muda wa kusubiri kwa 15%. Viwanda vinavyotengeneza vipuri vya mashine na vifaa vya ujenzi vimeripoti ongezeko thabiti la mauzo ya nje baada ya kuimarika kwa usafiri wa reli ya kati. Benki za maendeleo zimetenga mikopo yenye masharti nafuu kwa karakana ndogo na za kati ili kufunga mitambo inayotumia nishati kidogo na kupima ubora kwa usahihi.\n\nWakaguzi wa fedha za umma wamethibitisha kuwa miradi ya ukarabati wa magati na barabara za mizigo inatekelezwa kwa kuzingatia viwango vya bajeti vilivyoidhinishwa na bunge. Vyuo vya ufundi stadi vimeongeza idadi ya wanafunzi wanaosomea matengenezo ya mifumo ya umeme na mitambo ya viwandani katika mikoa yote ya uzalishaji. Kituo cha taifa cha udhibiti wa gridi kimeeleza kuwa mabwawa ya kuzalisha umeme wa maji na vituo vya hifadhi vimeunganishwa ili kuzuia upungufu wakati wa kiangazi. Mifumo ya forodha ya kielektroniki imerahisisha ukaguzi wa mizigo inayovuka mipaka na kupunguza gharama za uendeshaji kwa wafanyabiashara wa vifaa vya kilimo na viwanda. Taasisi huru za utafiti wa uchumi zinakadiria kuwa uzalishaji wa bidhaa za viwandani utaendelea kukua kwa uwiano mzuri katika kipindi chote cha pili cha mwaka 2026."
+  }
+]

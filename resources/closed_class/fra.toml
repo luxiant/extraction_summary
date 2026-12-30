@@ -1,0 +1,107 @@
+# French closed-class lexical inventory and discourse guard configuration.
+lang = "fra"
+
+stopwords = [
+    "a",
+    "à",
+    "ainsi",
+    "alors",
+    "après",
+    "au",
+    "aux",
+    "avec",
+    "ce",
+    "ces",
+    "cet",
+    "cette",
+    "comme",
+    "d",
+    "d'",
+    "dans",
+    "de",
+    "des",
+    "du",
+    "elle",
+    "en",
+    "entre",
+    "est",
+    "et",
+    "étaient",
+    "était",
+    "été",
+    "il",
+    "ils",
+    "l",
+    "l'",
+    "la",
+    "le",
+    "les",
+    "leur",
+    "leurs",
+    "mais",
+    "ont",
+    "ou",
+    "par",
+    "pas",
+    "plus",
+    "pour",
+    "qu",
+    "qu'",
+    "que",
+    "qui",
+    "s",
+    "s'",
+    "sa",
+    "se",
+    "ses",
+    "son",
+    "sont",
+    "sur",
+    "un",
+    "une",
+]
+
+sentence_initial_demonstratives = [
+    "ce",
+    "ces",
+    "cet",
+    "cette",
+]
+
+anaphoric_starts = [
+    "ce",
+    "cela",
+    "ces",
+    "cet",
+    "cette",
+    "ledit",
+    "ladite",
+    "lesdits",
+]
+
+discourse_connectives = [
+    "au contraire",
+    "autrement",
+    "sinon",
+]
+
+trimmable_connectives = [
+    "cependant",
+    "de plus",
+    "en outre",
+    "néanmoins",
+    "par ailleurs",
+    "par conséquent",
+    "toutefois",
+]
+
+pro_drop_subject_markers = []
+
+pronouns = [
+    "elle",
+    "elles",
+    "il",
+    "ils",
+    "leur",
+    "leurs",
+]

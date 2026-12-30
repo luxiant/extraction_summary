@@ -43,7 +43,7 @@ pub fn build_static_lexical_chains(
         if occs.len() < 2 {
             continue;
         }
-        if feat.tier == FeatureTier::Lex && feat.df > lex_df_ceiling {
+        if matches!(feat.tier, FeatureTier::Lex | FeatureTier::Cili) && feat.df > lex_df_ceiling {
             continue;
         }
 
@@ -103,10 +103,11 @@ pub fn build_static_lexical_chains(
 
 #[cfg(test)]
 mod tests {
-    use std::collections::BTreeSet;
+    use std::collections::{BTreeMap, BTreeSet};
 
     use super::*;
-    use crate::features::extract_document_features;
+    use crate::features::{enrich_feature_bundle_with_concepts, extract_document_features};
+    use crate::wsd::WsdOutput;
 
     #[test]
     fn splits_chains_across_wm_6_gap_and_discards_singletons() {
@@ -130,5 +131,36 @@ mod tests {
         assert!(chains.iter().any(|c| c.members == vec![12, 15]));
         assert!(chains.iter().all(|c| c.members.len() >= 2));
         assert!(chains.iter().all(|c| (1..=cfg.s_scale).contains(&c.psi)));
+    }
+
+    #[test]
+    fn resolved_cili_concept_forms_wm_6_chain_across_disjoint_surface_synonyms() {
+        let cfg = PipelineConfig::default();
+        let mut sents: Vec<String> = (0..10)
+            .map(|k| format!("Neutral background bulletin line {k}."))
+            .collect();
+        sents[1] = "Output rose briskly.".to_owned();
+        sents[5] = "Deliveries surged yesterday.".to_owned();
+
+        let mut bundle = extract_document_features(&cfg, "eng", "", &sents, &BTreeSet::new());
+        let mut sent_tf = vec![BTreeMap::new(); sents.len()];
+        sent_tf[1].insert(100_210, 1);
+        sent_tf[5].insert(100_210, 1);
+
+        let wsd = WsdOutput {
+            sentence_concepts: (0..sents.len())
+                .map(|i| if i == 1 || i == 5 { vec![100_210] } else { vec![] })
+                .collect(),
+            sentence_concept_tf: sent_tf,
+            unique_concepts: vec![100_210],
+            ..WsdOutput::default()
+        };
+        let _ = enrich_feature_bundle_with_concepts(&cfg, sents.len(), &mut bundle, &wsd);
+
+        let chains = build_static_lexical_chains(&cfg, sents.len(), &bundle);
+        assert!(
+            chains.iter().any(|c| c.members == vec![1, 5]),
+            "synonyms unified under CILI 100210 at distance 4 <= 6 must form a chain"
+        );
     }
 }
